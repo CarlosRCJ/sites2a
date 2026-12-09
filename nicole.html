@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicole Ferreira Oliveira | Universo Literario</title>
+    <style>
+        :root {
+            --fundo-papel: #FAF8F5;
+            --fundo-cartao: #FFFFFF;
+            --azul-principal: #2B4C7E;
+            --azul-medio: #4A70A6;
+            --azul-claro: #E6EEF8;
+            --amarelo-destaque: #E8B84B;
+            --amarelo-suave: #FDF5E2;
+            --texto-tinta: #2D3136;
+            --texto-secundario: #636B75;
+            --borda-suave: #E4DFD7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--fundo-papel);
+            color: var(--texto-tinta);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3 {
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+
+        header {
+            background-color: var(--fundo-cartao);
+            border-bottom: 2px solid var(--borda-suave);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .marca {
+            font-family: Georgia, serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--azul-principal);
+        }
+
+        .marca span {
+            color: var(--amarelo-destaque);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--texto-tinta);
+            font-weight: 600;
+            margin-left: 24px;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--azul-principal);
+        }
+
+        .hero {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 50px 40px;
+            background-color: var(--fundo-cartao);
+            border-radius: 16px;
+            border: 1px solid var(--borda-suave);
+            box-shadow: 0 10px 30px rgba(43, 76, 126, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            position: relative;
+        }
+
+        .marcador-pagina {
+            position: absolute;
+            top: 0;
+            right: 45px;
+            width: 36px;
+            height: 55px;
+            background-color: var(--amarelo-destaque);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+        }
+
+        .hero-texto {
+            flex: 1.2;
+        }
+
+        .etiqueta-escola {
+            display: inline-block;
+            background-color: var(--azul-claro);
+            color: var(--azul-principal);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+
+        .hero-texto h1 {
+            font-size: 2.5rem;
+            color: var(--azul-principal);
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .hero-texto p {
+            font-size: 1.1rem;
+            color: var(--texto-secundario);
+            margin-bottom: 24px;
+        }
+
+        .destaque-amarelo {
+            background-color: var(--amarelo-suave);
+            border-left: 4px solid var(--amarelo-destaque);
+            padding: 12px 18px;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            font-family: Georgia, serif;
+            color: var(--texto-tinta);
+        }
+
+        .hero-ilustracao {
+            flex: 0.8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--azul-claro);
+            padding: 40px 25px;
+            border-radius: 14px;
+            border: 6px solid var(--fundo-papel);
+            box-shadow: 12px 12px 0px var(--amarelo-suave);
+            min-height: 320px;
+        }
+
+        .livro-pilha {
+            height: 36px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            padding: 4px 12px;
+            margin-top: 4px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .livro-1 {
+            width: 190px;
+            background-color: var(--azul-medio);
+            border-left: 12px solid var(--azul-principal);
+        }
+
+        .livro-2 {
+            width: 210px;
+            background-color: var(--amarelo-destaque);
+            border-left: 12px solid #C9962B;
+            margin-left: 15px;
+        }
+
+        .livro-3 {
+            width: 225px;
+            background-color: var(--azul-principal);
+            border-left: 12px solid #1B3254;
+        }
+
+        .folhas {
+            width: 100%;
+            height: 18px;
+            background-color: var(--fundo-papel);
+            border-radius: 2px;
+            border-top: 2px solid var(--borda-suave);
+            border-bottom: 2px solid var(--borda-suave);
+        }
+
+        .fita-marcador {
+            position: absolute;
+            right: 25px;
+            top: 28px;
+            width: 14px;
+            height: 32px;
+            background-color: #D9534F;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
+            z-index: 2;
+        }
+
+        .secao {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .titulo-secao {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .titulo-secao h2 {
+            font-size: 2rem;
+            color: var(--azul-principal);
+            margin-bottom: 8px;
+        }
+
+        .linha-decorativa {
+            width: 60px;
+            height: 4px;
+            background-color: var(--amarelo-destaque);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        .estante-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .cartao-livro {
+            background-color: var(--fundo-cartao);
+            border: 1px solid var(--borda-suave);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cartao-livro:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(43, 76, 126, 0.1);
+        }
+
+        .cartao-capa {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 3px solid var(--amarelo-destaque);
+        }
+
+        .capa-azul { background-color: var(--azul-claro); }
+        .capa-amarela { background-color: var(--amarelo-suave); }
+        .capa-neutra { background-color: #EFECE6; }
+
+        .livro-aberto {
+            display: flex;
+            width: 130px;
+            height: 85px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .pagina-esq, .pagina-dir {
+            flex: 1;
+            background-color: #FFFFFF;
+            border: 2px solid var(--azul-principal);
+            padding: 12px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .pagina-esq { border-radius: 6px 0 0 6px; border-right: 1px solid var(--borda-suave); }
+        .pagina-dir { border-radius: 0 6px 6px 0; border-left: 1px solid var(--borda-suave); }
+
+        .linha-texto {
+            height: 4px;
+            background-color: var(--borda-suave);
+            border-radius: 2px;
+        }
+
+        .mini-estante {
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            border-bottom: 6px solid var(--azul-principal);
+            padding: 0 15px;
+        }
+
+        .lombada {
+            width: 26px;
+            border-radius: 4px 4px 0 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 8px 4px;
+        }
+
+        .lombada span {
+            height: 3px;
+            background-color: rgba(255,255,255,0.6);
+            display: block;
+        }
+
+        .xicara-leitura {
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+        }
+
+        .livro-deitado {
+            width: 110px;
+            height: 24px;
+            background-color: var(--azul-principal);
+            border-radius: 4px;
+            padding: 3px 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .xicara {
+            width: 36px;
+            height: 40px;
+            background-color: var(--amarelo-destaque);
+            border-radius: 0 0 12px 12px;
+            border-top: 4px solid #C9962B;
+        }
+
+        .livro-conteudo {
+            padding: 22px;
+            flex: 1;
+        }
+
+        .genero-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--azul-principal);
+            background-color: var(--azul-claro);
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .livro-conteudo h3 {
+            font-size: 1.25rem;
+            color: var(--texto-tinta);
+            margin-bottom: 8px;
+        }
+
+        .livro-conteudo p {
+            font-size: 0.95rem;
+            color: var(--texto-secundario);
+        }
+
+        footer {
+            background-color: var(--azul-principal);
+            color: #FFFFFF;
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 80px;
+        }
+
+        footer span {
+            color: var(--amarelo-destaque);
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                padding: 35px 25px;
+                margin: 25px 15px;
+                text-align: center;
+            }
+            .hero-texto h1 {
+                font-size: 2rem;
+            }
+            .destaque-amarelo {
+                text-align: left;
+            }
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="marca">Nicole <span>Ferreira</span></div>
+        <nav>
+            <a href="#sobre">Sobre Mim</a>
+            <a href="#leituras">Minhas Leituras</a>
+        </nav>
+    </header>
+
+    <section id="sobre" class="hero">
+        <div class="marcador-pagina" title="Marcador de Página"></div>
+        <div class="hero-texto">
+            <span class="etiqueta-escola">2º Ano do Ensino Médio • Escola Joana Motta</span>
+            <h1>Olá! Eu sou Nicole Ferreira Oliveira</h1>
+            <p>Seja bem-vindo(a) ao meu espaço pessoal! Sou estudante do 2º ano do Ensino Médio na <strong>Escola Joana Motta</strong> e apaixonada pelo universo dos livros, histórias marcantes e boas reflexões entre uma página e outra.</p>
+            <div class="destaque-amarelo">"Ler é viajar sem sair do lugar e viver mil vidas através das palavras."</div>
+        </div>
+        <div class="hero-ilustracao">
+            <div class="livro-pilha livro-1"><div class="folhas"></div><div class="fita-marcador"></div></div>
+            <div class="livro-pilha livro-2"><div class="folhas"></div></div>
+            <div class="livro-pilha livro-3"><div class="folhas"></div></div>
+        </div>
+    </section>
+
+    <section id="leituras" class="secao">
+        <div class="titulo-secao">
+            <h2>Minha Estante Literária</h2>
+            <div class="linha-decorativa"></div>
+        </div>
+        <div class="estante-grid">
+            <article class="cartao-livro">
+                <div class="cartao-capa capa-azul">
+                    <div class="livro-aberto">
+                        <div class="pagina-esq"><div class="linha-texto"></div><div class="linha-texto"></div><div class="linha-texto"></div><div class="linha-texto"></div></div>
+                        <div class="pagina-dir"><div class="linha-texto"></div><div class="linha-texto"></div><div class="linha-texto"></div><div class="linha-texto"></div></div>
+                    </div>
+                </div>
+                <div class="livro-conteudo">
+                    <span class="genero-tag">Literatura & Romance</span>
+                    <h3>Histórias que Inspiram</h3>
+                    <p>Espaço reservado para compartilhar resenhas e impressões sobre os livros que mais marcaram o meu ano letivo.</p>
+                </div>
+            </article>
+
+            <article class="cartao-livro">
+                <div class="cartao-capa capa-amarela">
+                    <div class="mini-estante">
+                        <div class="lombada" style="height: 85px; background-color: #2B4C7E;"><span></span><span></span></div>
+                        <div class="lombada" style="height: 100px; background-color: #E8B84B;"><span></span><span></span></div>
+                        <div class="lombada" style="height: 75px; background-color: #4A70A6;"><span></span><span></span></div>
+                        <div class="lombada" style="height: 92px; background-color: #2B4C7E;"><span></span><span></span></div>
+                    </div>
+                </div>
+                <div class="livro-conteudo">
+                    <span class="genero-tag">Clássicos & Escola</span>
+                    <h3>Leituras do Ensino Médio</h3>
+                    <p>Anotações, aprendizados e obras estudadas durante a minha jornada no 2º ano na Escola Joana Motta.</p>
+                </div>
+            </article>
+
+            <article class="cartao-livro">
+                <div class="cartao-capa capa-neutra">
+                    <div class="xicara-leitura">
+                        <div class="livro-deitado"><div class="folhas" style="height: 10px;"></div></div>
+                        <div class="xicara"></div>
+                    </div>
+                </div>
+                <div class="livro-conteudo">
+                    <span class="genero-tag">Próximos Capítulos</span>
+                    <h3>Lista de Desejos</h3>
+                    <p>Os títulos que estão na minha fila de leitura e os gêneros literários que quero explorar em breve.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer>
+        <p>Página pessoal de <span>Nicole Ferreira Oliveira</span> • 2º Ano do Ensino Médio — Escola Joana Motta</p>
+    </footer>
+
+</body>
+</html>
