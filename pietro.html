@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio pessoal de Pietro — estudante de Desenvolvimento de Sistemas.">
+  <title>Pietro | Portfólio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: rgba(255,255,255,.06);
+      --text: #f4f6ff;
+      --muted: #aab3cc;
+      --accent: #8b7cff;
+      --accent2: #48d6c5;
+      --line: rgba(255,255,255,.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(139,124,255,.18), transparent 28rem),
+        radial-gradient(circle at 10% 55%, rgba(72,214,197,.10), transparent 24rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, 90%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(11,16,32,.78);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { font-weight: 800; letter-spacing: .04em; font-size: 1.15rem; }
+    .logo span { color: var(--accent2); }
+    .navlinks { display: flex; gap: 24px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover { color: var(--text); }
+    .hero { min-height: 78vh; display: grid; grid-template-columns: 1.35fr .8fr; align-items: center; gap: 50px; padding: 80px 0; }
+    .eyebrow { color: var(--accent2); text-transform: uppercase; letter-spacing: .18em; font-size: .76rem; font-weight: 800; }
+    h1 { font-size: clamp(3rem, 8vw, 5.7rem); line-height: .98; letter-spacing: -.06em; margin: 18px 0 24px; }
+    h1 span { color: var(--accent); }
+    .lead { max-width: 620px; color: var(--muted); font-size: 1.12rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 12px; font-weight: 750; transition: .2s; border: 1px solid var(--line); }
+    .btn.primary { color: #0b1020; background: linear-gradient(110deg, var(--accent2), #b7f4e9); border: 0; }
+    .btn:hover { transform: translateY(-3px); }
+    .visual { min-height: 340px; display: grid; place-items: center; position: relative; }
+    .orbit { width: min(310px, 75vw); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(139,124,255,.5); display: grid; place-items: center; box-shadow: 0 0 90px rgba(139,124,255,.14), inset 0 0 60px rgba(72,214,197,.07); }
+    .monogram { width: 72%; aspect-ratio: 1; border-radius: 32%; display: grid; place-items: center; font-size: clamp(5rem, 13vw, 8rem); font-weight: 900; letter-spacing: -.1em; background: linear-gradient(145deg, #8b7cff, #48d6c5); color: #0b1020; transform: rotate(-8deg); box-shadow: 0 24px 80px rgba(72,214,197,.18); }
+    .tag { position: absolute; background: #171f38; border: 1px solid var(--line); padding: 9px 13px; border-radius: 999px; color: var(--muted); font-size: .82rem; }
+    .tag.one { top: 12%; right: 0; } .tag.two { bottom: 12%; left: 0; }
+    section { padding: 76px 0; }
+    .section-head { margin-bottom: 28px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.04em; margin-top: 8px; }
+    .section-head p { color: var(--muted); max-width: 650px; margin-top: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 25px; }
+    .card .icon { font-size: 1.7rem; margin-bottom: 14px; }
+    .card h3 { margin-bottom: 8px; font-size: 1.1rem; }
+    .card p { color: var(--muted); font-size: .95rem; }
+    .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: 34px; align-items: start; }
+    .about-note { background: linear-gradient(145deg, rgba(139,124,255,.16), rgba(72,214,197,.08)); border: 1px solid var(--line); border-radius: 22px; padding: 28px; }
+    .about-note strong { display: block; font-size: 1.4rem; margin-bottom: 10px; }
+    .about-copy { color: var(--muted); font-size: 1.04rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .chip { border: 1px solid var(--line); background: rgba(255,255,255,.04); color: #dce2f6; padding: 8px 12px; border-radius: 999px; font-size: .85rem; }
+    .goal { display: flex; align-items: center; justify-content: space-between; gap: 20px; background: linear-gradient(100deg, rgba(139,124,255,.18), rgba(72,214,197,.10)); border: 1px solid var(--line); border-radius: 24px; padding: 30px; }
+    .goal p { color: var(--muted); max-width: 700px; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--muted); font-size: .88rem; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 760px) {
+      .navlinks { gap: 12px; font-size: .8rem; }
+      .hero { grid-template-columns: 1fr; padding: 65px 0 35px; gap: 20px; }
+      .visual { min-height: 270px; }
+      .grid { grid-template-columns: 1fr; }
+      .about { grid-template-columns: 1fr; }
+      .goal { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 430px) {
+      nav { align-items: flex-start; flex-direction: column; padding: 15px 0; }
+      .navlinks { width: 100%; justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="logo" href="#inicio">PIETRO<span>.</span></a>
+      <div class="navlinks">
+        <a href="#sobre">Sobre</a>
+        <a href="#estudos">Estudos</a>
+        <a href="#interesses">Interesses</a>
+        <a href="#objetivos">Objetivos</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="inicio">
+      <div class="reveal">
+        <p class="eyebrow">Olá, seja bem-vindo ao meu espaço</p>
+        <h1>Eu sou<br><span>Pietro.</span></h1>
+        <p class="lead">Estudante de Desenvolvimento de Sistemas, interessado em tecnologia, criatividade e em aprender coisas novas.</p>
+        <div class="actions">
+          <a class="btn primary" href="#sobre">Conheça um pouco sobre mim</a>
+          <a class="btn" href="#estudos">Ver meus estudos</a>
+        </div>
+      </div>
+      <div class="visual reveal" aria-label="Monograma com a letra P">
+        <div class="orbit"><div class="monogram">P</div></div>
+        <span class="tag one">Tecnologia 💻</span>
+        <span class="tag two">Sempre aprendendo ✦</span>
+      </div>
+    </section>
+
+    <section class="wrap" id="sobre">
+      <div class="section-head reveal">
+        <p class="eyebrow">Um pouco sobre mim</p>
+        <h2>Aprender, explorar e evoluir.</h2>
+      </div>
+      <div class="about">
+        <div class="about-note reveal">
+          <strong>Prazer, Pietro!</strong>
+          <p class="about-copy">Este é meu espaço pessoal: um lugar para apresentar quem sou, o que estou aprendendo e os assuntos que despertam minha curiosidade.</p>
+        </div>
+        <div class="reveal">
+          <p class="about-copy">Atualmente, estudo Desenvolvimento de Sistemas e estou construindo minha base na área de tecnologia. Gosto de entender como as coisas funcionam, experimentar ideias e transformar o que aprendo em projetos.</p>
+          <div class="chips">
+            <span class="chip">Curiosidade</span><span class="chip">Criatividade</span>
+            <span class="chip">Tecnologia</span><span class="chip">Aprendizado contínuo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="estudos">
+      <div class="section-head reveal">
+        <p class="eyebrow">Minha jornada</p>
+        <h2>O que estou desenvolvendo.</h2>
+        <p>Conhecimentos que fazem parte da minha formação e que quero continuar aprimorando.</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal"><div class="icon">💻</div><h3>Desenvolvimento Web</h3><p>HTML e CSS para criar páginas, organizar conteúdos e construir experiências para a web.</p></article>
+        <article class="card reveal"><div class="icon">🗄️</div><h3>Banco de Dados</h3><p>Aprendizado sobre organização de informações, tabelas, relacionamentos e SQL.</p></article>
+        <article class="card reveal"><div class="icon">🧩</div><h3>Lógica e Sistemas</h3><p>Desenvolvimento do raciocínio para compreender problemas e pensar em soluções com tecnologia.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="interesses">
+      <div class="section-head reveal">
+        <p class="eyebrow">Fora dos estudos</p>
+        <h2>Coisas de que gosto.</h2>
+        <p>Alguns temas que fazem parte dos meus interesses e momentos de lazer.</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal"><div class="icon">🎮</div><h3>Games</h3><p>Jogos, universos interativos e a criatividade por trás deles.</p></article>
+        <article class="card reveal"><div class="icon">🎬</div><h3>Filmes e séries</h3><p>Histórias, personagens e universos cinematográficos, especialmente os de super-heróis.</p></article>
+        <article class="card reveal"><div class="icon">✨</div><h3>Animes</h3><p>Personagens marcantes, mundos fantásticos e debates sobre histórias e poderes.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="objetivos">
+      <div class="goal reveal">
+        <div>
+          <p class="eyebrow">Próximos passos</p>
+          <h2 style="font-size:clamp(1.7rem,4vw,2.5rem); margin:8px 0;">Meu objetivo é continuar evoluindo.</h2>
+          <p>Quero ampliar meus conhecimentos em programação, criar projetos cada vez melhores e transformar o aprendizado em experiência prática.</p>
+        </div>
+        <a class="btn primary" href="#inicio">Voltar ao início ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="year"></span> Pietro. Feito com dedicação e curiosidade.</div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
