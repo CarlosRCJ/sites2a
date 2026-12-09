@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linhas do tempo e paralelos — Rafael</title>
+  <style>
+    :root {
+      --bg-deep: #03040a;
+      --bg-panel: rgba(9, 12, 26, 0.82);
+      --border-subtle: rgba(148, 163, 255, 0.22);
+      --text-main: #eef2ff;
+      --text-muted: #a5b4fc;
+      --accent-cyan: #38bdf8;
+      --accent-violet: #a855f7;
+      --accent-amber: #fb923c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 50% 38%, rgba(88, 28, 135, 0.22), transparent 36%),
+        radial-gradient(circle at 18% 15%, rgba(14, 165, 233, 0.14), transparent 32%),
+        radial-gradient(circle at 82% 80%, rgba(249, 115, 22, 0.12), transparent 35%),
+        var(--bg-deep);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .timeline-web {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+      padding: 2.5rem 0 4.5rem;
+    }
+
+    header.hero {
+      background: var(--bg-panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 2rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      line-height: 1.12;
+      margin-bottom: 0.85rem;
+      background: linear-gradient(90deg, #f8fafc, #7dd3fc, #c084fc, #fdba74);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .author-box {
+      margin-top: 1.1rem;
+      padding: 1rem 1.2rem;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.78);
+      border-left: 4px solid var(--accent-violet);
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .author-box strong {
+      color: #f8fafc;
+    }
+
+    section {
+      margin-top: 2.4rem;
+      background: var(--bg-panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 1.8rem;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      margin-bottom: 0.45rem;
+      color: #f8fafc;
+    }
+
+    .section-lead {
+      color: var(--text-muted);
+      margin-bottom: 1.35rem;
+      font-size: 0.98rem;
+    }
+
+    .traits-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .trait-btn {
+      appearance: none;
+      border: 1px solid rgba(165, 180, 252, 0.3);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text-main);
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .trait-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-cyan);
+    }
+
+    .trait-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(168, 85, 247, 0.38));
+      border-color: #e0e7ff;
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.35);
+      font-weight: 600;
+    }
+
+    .builder-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 0.65rem 1.15rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #030712;
+      background: linear-gradient(90deg, #38bdf8, #c084fc);
+    }
+
+    .action-btn.secondary {
+      background: rgba(30, 41, 59, 0.95);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .planet-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 1.6rem 1rem;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(30, 41, 59, 0.55), rgba(2, 6, 23, 0.92));
+      border: 1px solid rgba(148, 163, 255, 0.18);
+    }
+
+    #planetCanvas {
+      width: min(320px, 78vw);
+      height: auto;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .planet-meta {
+      margin-top: 1rem;
+      max-width: 62ch;
+    }
+
+    .planet-meta h3 {
+      font-size: 1.25rem;
+      color: #f8fafc;
+      margin-bottom: 0.3rem;
+    }
+
+    .planet-meta p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .planet-card {
+      background: rgba(10, 15, 32, 0.88);
+      border: 1px solid rgba(148, 163, 255, 0.2);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .planet-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: #02040a;
+      display: block;
+    }
+
+    .planet-card .card-body {
+      padding: 1rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
+    }
+
+    .tag.real {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+    }
+
+    .tag.unreal {
+      background: rgba(249, 115, 22, 0.2);
+      color: #fdba74;
+    }
+
+    .planet-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .planet-card p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .concepts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .concept-card {
+      background: rgba(12, 17, 36, 0.88);
+      border: 1px solid rgba(148, 163, 255, 0.2);
+      border-radius: 16px;
+      padding: 1.2rem;
+    }
+
+    .concept-card h3 {
+      color: #7dd3fc;
+      font-size: 1.12rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .concept-card p {
+      color: #dbeafe;
+      font-size: 0.94rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.2rem;
+      color: #94a3b8;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <svg class="timeline-web" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="accretionGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#000000" stop-opacity="1" />
+        <stop offset="34%" stop-color="#020207" stop-opacity="1" />
+        <stop offset="44%" stop-color="#f97316" stop-opacity="0.95" />
+        <stop offset="56%" stop-color="#a855f7" stop-opacity="0.55" />
+        <stop offset="75%" stop-color="#38bdf8" stop-opacity="0.18" />
+        <stop offset="100%" stop-color="#03040a" stop-opacity="0" />
+      </radialGradient>
+      <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="2.5" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+
+    <g fill="none" stroke-linecap="round" filter="url(#softGlow)">
+      <path d="M -40 40 C 380 280, 560 560, 800 450 C 1060 330, 1240 620, 1640 860" stroke="#f8fafc" stroke-opacity="0.55" stroke-width="1.8" />
+      <path d="M -40 860 C 320 620, 540 240, 800 450 C 1080 670, 1260 220, 1640 40" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="2.1" />
+      <path d="M 140 -30 C 460 360, 580 510, 800 450 C 1020 390, 1180 140, 1460 930" stroke="#c084fc" stroke-opacity="0.55" stroke-width="2" />
+      <path d="M 1460 -30 C 1100 280, 960 610, 800 450 C 620 280, 420 690, 160 930" stroke="#fb923c" stroke-opacity="0.5" stroke-width="1.9" />
+      <path d="M -50 260 C 420 90, 620 680, 800 450 C 980 220, 1220 790, 1650 610" stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="1.6" />
+      <path d="M -50 640 C 390 820, 610 190, 800 450 C 990 710, 1240 120, 1650 290" stroke="#f472b6" stroke-opacity="0.42" stroke-width="1.6" />
+      <path d="M 480 -40 C 310 380, 980 240, 800 450 C 640 660, 1280 540, 1110 940" stroke="#1e293b" stroke-opacity="0.95" stroke-width="3.2" />
+      <path d="M 1080 -40 C 1220 340, 590 610, 800 450 C 980 310, 340 520, 520 940" stroke="#312e81" stroke-opacity="0.85" stroke-width="3" />
+      <path d="M -40 460 C 340 180, 520 740, 800 450 C 1090 160, 1270 720, 1640 440" stroke="#4c1d95" stroke-opacity="0.7" stroke-width="2.6" />
+      <path d="M 790 -40 C 510 240, 1090 290, 800 450 C 510 610, 1080 680, 810 940" stroke="#0f172a" stroke-opacity="0.95" stroke-width="3.4" />
+      <path d="M -40 140 Q 800 780 1640 120" stroke="#e2e8f0" stroke-opacity="0.28" stroke-width="1.2" />
+      <path d="M -40 760 Q 800 120 1640 780" stroke="#818cf8" stroke-opacity="0.34" stroke-width="1.3" />
+    </g>
+
+    <circle cx="800" cy="450" r="195" fill="url(#accretionGlow)" />
+    <ellipse cx="800" cy="450" rx="145" ry="34" transform="rotate(-14 800 450)" fill="none" stroke="#fdba74" stroke-opacity="0.65" stroke-width="4" />
+    <circle cx="800" cy="450" r="64" fill="#000000" />
+  </svg>
+
+  <main class="container">
+    <header class="hero">
+      <span class="badge">Arquivo Cósmico Pessoal</span>
+      <h1>Linhas do tempo e paralelos</h1>
+      <p>
+        Um espaço escuro para imaginar bifurcações da realidade, mundos que nunca existiram
+        e planetas reais que já parecem ficção científica.
+      </p>
+      <div class="author-box">
+        <div><strong>Apresentação:</strong> Criador do site e curioso sobre linhas do tempo</div>
+        <div><strong>Nome:</strong> Rafael</div>
+        <div><strong>Turma:</strong> Estudante do 2° ano</div>
+      </div>
+    </header>
+
+    <section>
+      <h2>Forja de Planeta Paralelo</h2>
+      <p class="section-lead">
+        Escolha uma ou mais características para gerar a imagem do planeta bem no centro.
+      </p>
+
+      <div class="traits-grid" id="traitsGrid">
+        <button type="button" class="trait-btn active" data-trait="deserto">Deserto</button>
+        <button type="button" class="trait-btn" data-trait="neve">Neve</button>
+        <button type="button" class="trait-btn active" data-trait="quente">Quente</button>
+        <button type="button" class="trait-btn" data-trait="frio">Frio</button>
+        <button type="button" class="trait-btn" data-trait="fogo">Fogo</button>
+        <button type="button" class="trait-btn" data-trait="gelo">Gelo</button>
+        <button type="button" class="trait-btn" data-trait="escuridao">Escuridão</button>
+        <button type="button" class="trait-btn" data-trait="oceano">Oceano</button>
+        <button type="button" class="trait-btn" data-trait="tempestade">Tempestade</button>
+        <button type="button" class="trait-btn" data-trait="cristais">Cristais</button>
+        <button type="button" class="trait-btn" data-trait="aneis">Anéis</button>
+        <button type="button" class="trait-btn" data-trait="bioluminescente">Bioluminescente</button>
+      </div>
+
+      <div class="builder-actions">
+        <button type="button" class="action-btn" id="generateBtn">Gerar planeta no centro</button>
+        <button type="button" class="action-btn secondary" id="randomBtn">Mistura aleatória</button>
+      </div>
+
+      <div class="planet-stage">
+        <canvas id="planetCanvas" width="360" height="360"></canvas>
+        <div class="planet-meta">
+          <h3 id="planetName">Mundo Variante #01</h3>
+          <p id="planetDesc">Combinação ativa: deserto + quente.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Planetas reais e mundos completamente irreais</h2>
+      <p class="section-lead">
+        Registros reais lado a lado com mundos impossíveis hospedados em servidor externo.
+      </p>
+
+      <div class="gallery-grid">
+        <article class="planet-card">
+          <img
+            src="https://images-assets.nasa.gov/image/PIA00405/PIA00405~medium.jpg"
+            alt="Planeta Marte registrado pela NASA"
+          />
+          <div class="card-body">
+            <span class="tag real">Planeta real</span>
+            <h3>Marte</h3>
+            <p>Deserto gelado de poeira de óxido de ferro, cânions gigantes e tempestades globais.</p>
+          </div>
+        </article>
+
+        <article class="planet-card">
+          <img
+            src="https://images-assets.nasa.gov/image/PIA01492/PIA01492~medium.jpg"
+            alt="Planeta Netuno registrado pela NASA"
+          />
+          <div class="card-body">
+            <span class="tag real">Planeta real</span>
+            <h3>Netuno</h3>
+            <p>Gigante de gelo escuro e distante, varrido pelos ventos mais rápidos do Sistema Solar.</p>
+          </div>
+        </article>
+
+        <article class="planet-card">
+          <img
+            src="https://api.dicebear.com/9.x/shapes/svg?seed=ObsidianaSolar&backgroundColor=090418&shape1Color=f97316,ef4444&shape2Color=a855f7,38bdf8&shape3Color=fde047"
+            alt="Representação abstrata do planeta irreal Obsidiana-9"
+          />
+          <div class="card-body">
+            <span class="tag unreal">Completamente irreal</span>
+            <h3>Obsidiana-9</h3>
+            <p>Um planeta oco em forma de prisma onde o calor corre por canais geométricos no vazio.</p>
+          </div>
+        </article>
+
+        <article class="planet-card">
+          <img
+            src="https://api.dicebear.com/9.x/shapes/svg?seed=VesperaInvertida&backgroundColor=04081a&shape1Color=38bdf8,2dd4bf&shape2Color=e2e8f0,818cf8&shape3Color=c084fc"
+            alt="Representação abstrata do planeta irreal Vespera Invertida"
+          />
+          <div class="card-body">
+            <span class="tag unreal">Completamente irreal</span>
+            <h3>Vespera Invertida</h3>
+            <p>Neve que cai para cima em direção a um céu espelhado onde o tempo anda em ciclos curtos.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Guia rápido do multiverso</h2>
+      <p class="section-lead">
+        Ideias muito usadas na ficção científica — e onde elas se separam da física conhecida.
+      </p>
+
+      <div class="concepts-grid">
+        <article class="concept-card">
+          <h3>Linhas do tempo</h3>
+          <p>
+            São sequências de causa e efeito: o que aconteceu antes empurra o que vem depois.
+            Na ficção, cada decisão grande cria um galho novo, como fios se cruzando no escuro.
+          </p>
+        </article>
+
+        <article class="concept-card">
+          <h3>Mundos paralelos</h3>
+          <p>
+            São universos ou camadas que existiriam ao lado do nosso, com regras parecidas ou
+            bem diferentes. Na ciência real, há hipóteses discutidas, mas nenhuma prova direta.
+          </p>
+        </article>
+
+        <article class="concept-card">
+          <h3>Alteração da realidade</h3>
+          <p>
+            É quando não muda só uma escolha do passado, mas as próprias leis do lugar: gravidade,
+            luz, memória ou o que conta como possível. Em histórias, isso costuma cobrar um preço.
+          </p>
+        </article>
+
+        <article class="concept-card">
+          <h3>Variantes de coisas já existentes</h3>
+          <p>
+            São versões diferentes da mesma pessoa, cidade ou planeta. O núcleo continua reconhecível,
+            mas o ambiente muda tudo — como uma Terra mais fria ou um Rafael que escolheu outro rumo.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      Feito por Rafael • Estudante do 2° ano • Linhas do tempo e paralelos
+    </footer>
+  </main>
+
+  <script>
+    const TRAIT_STYLES = {
+      deserto: { base: "#d97706", mid: "#92400e", spot: "#fde68a", temp: 1, label: "deserto" },
+      neve: { base: "#e2e8f0", mid: "#94a3b8", spot: "#ffffff", temp: -1, label: "neve" },
+      quente: { base: "#f97316", mid: "#9a3412", spot: "#fed7aa", temp: 2, label: "quente" },
+      frio: { base: "#38bdf8", mid: "#1e3a8a", spot: "#bae6fd", temp: -2, label: "frio" },
+      fogo: { base: "#ef4444", mid: "#7f1d1d", spot: "#fde047", temp: 3, label: "fogo" },
+      gelo: { base: "#67e8f9", mid: "#155e75", spot: "#ecfeff", temp: -2, label: "gelo" },
+      escuridao: { base: "#1e1b4b", mid: "#020617", spot: "#6366f1", temp: -1, label: "escuridão" },
+      oceano: { base: "#0284c7", mid: "#0c4a6e", spot: "#7dd3fc", temp: 0, label: "oceano" },
+      tempestade: { base: "#7c3aed", mid: "#312e81", spot: "#ddd6fe", temp: 0, label: "tempestade" },
+      cristais: { base: "#e879f9", mid: "#701a75", spot: "#fae8ff", temp: 0, label: "cristais" },
+      aneis: { base: "#a78bfa", mid: "#3b0764", spot: "#f5d0fe", temp: 0, label: "anéis" },
+      bioluminescente: { base: "#2dd4bf", mid: "#115e59", spot: "#99f6e4", temp: 0, label: "bioluminescente" }
+    };
+
+    const traitsGrid = document.getElementById("traitsGrid");
+    const canvas = document.getElementById("planetCanvas");
+    const ctx = canvas.getContext("2d");
+    const planetName = document.getElementById("planetName");
+    const planetDesc = document.getElementById("planetDesc");
+
+    function hashTraits(list) {
+      const str = list.join("|") || "vazio";
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function mulberry32(seed) {
+      return function () {
+        let t = (seed += 0x6d2b79f5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function getSelectedTraits() {
+      return [...traitsGrid.querySelectorAll(".trait-btn.active")].map((b) => b.dataset.trait);
+    }
+
+    function drawPlanet() {
+      const selected = getSelectedTraits();
+      const active = selected.length ? selected : ["escuridao"];
+      const seed = hashTraits(active);
+      const rand = mulberry32(seed);
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const r = 108;
+
+      ctx.clearRect(0, 0, w, h);
+
+      for (let i = 0; i < 42; i++) {
+        ctx.fillStyle = `rgba(226, 232, 240, ${0.25 + rand() * 0.65})`;
+        ctx.beginPath();
+        ctx.arc(rand() * w, rand() * h, 0.7 + rand() * 1.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const primary = TRAIT_STYLES[active[0]];
+      const secondary = TRAIT_STYLES[active[1] || active[0]];
+
+      const halo = ctx.createRadialGradient(cx, cy, r * 0.85, cx, cy, r * 1.38);
+      halo.addColorStop(0, primary.spot);
+      halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 1.38, 0, Math.PI * 2);
+      ctx.fill();
+
+      const hasRings = active.includes("aneis");
+      if (hasRings) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-0.28);
+        ctx.strokeStyle = "rgba(224, 231, 255, 0.45)";
+        ctx.lineWidth = 12;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 158, 34, 0, Math.PI, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.clip();
+
+      const bodyGrad = ctx.createRadialGradient(cx - 38, cy - 38, 14, cx, cy, r * 1.15);
+      bodyGrad.addColorStop(0, primary.spot);
+      bodyGrad.addColorStop(0.42, primary.base);
+      bodyGrad.addColorStop(1, secondary.mid);
+      ctx.fillStyle = bodyGrad;
+      ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+
+      active.forEach((trait) => {
+        const st = TRAIT_STYLES[trait];
+        for (let i = 0; i < 6; i++) {
+          ctx.fillStyle = i % 2 === 0 ? st.base : st.spot;
+          ctx.globalAlpha = trait === "escuridao" ? 0.45 : 0.28;
+          ctx.beginPath();
+          ctx.ellipse(
+            cx - r + rand() * r * 2,
+            cy - r + rand() * r * 2,
+            18 + rand() * 52,
+            8 + rand() * 24,
+            rand() * Math.PI,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+        }
+      });
+
+      if (active.includes("fogo")) {
+        ctx.globalAlpha = 0.85;
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 2.4;
+        for (let i = 0; i < 6; i++) {
+          ctx.beginPath();
+          let px = cx - 70 + rand() * 140;
+          let py = cy - 70 + rand() * 140;
+          ctx.moveTo(px, py);
+          for (let s = 0; s < 3; s++) {
+            px += (rand() - 0.5) * 44;
+            py += (rand() - 0.5) * 44;
+            ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        }
+      }
+
+      if (active.includes("cristais")) {
+        ctx.globalAlpha = 0.8;
+        ctx.fillStyle = "#fae8ff";
+        for (let i = 0; i < 10; i++) {
+          const x = cx - 75 + rand() * 150;
+          const y = cy - 75 + rand() * 150;
+          ctx.beginPath();
+          ctx.moveTo(x, y - 10);
+          ctx.lineTo(x + 6, y);
+          ctx.lineTo(x, y + 10);
+          ctx.lineTo(x - 6, y);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+
+      ctx.globalAlpha = 1;
+      const darkStrength = active.includes("escuridao") ? 0.92 : 0.72;
+      const shadow = ctx.createRadialGradient(cx - 48, cy - 42, 22, cx + 18, cy + 14, r * 1.15);
+      shadow.addColorStop(0, "rgba(0, 0, 0, 0)");
+      shadow.addColorStop(0.68, "rgba(2, 6, 23, 0.22)");
+      shadow.addColorStop(1, `rgba(2, 4, 12, ${darkStrength})`);
+      ctx.fillStyle = shadow;
+      ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+      ctx.restore();
+
+      if (hasRings) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-0.28);
+        ctx.strokeStyle = "rgba(245, 208, 254, 0.78)";
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 158, 34, 0, 0, Math.PI);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      const tempScore = active.reduce((sum, t) => sum + TRAIT_STYLES[t].temp, 0);
+      const labels = active.map((t) => TRAIT_STYLES[t].label).join(" + ");
+      const paradoxNote =
+        active.includes("fogo") && (active.includes("gelo") || active.includes("neve"))
+          ? " Paradoxo térmico detectado: o planeta só se mantém inteiro por dobra na linha do tempo."
+          : tempScore >= 2
+          ? " Atmosfera superaquecida e instável."
+          : tempScore <= -2
+          ? " Superfície congelada com pouca luz útil."
+          : " Equilíbrio raro entre extremos.";
+
+      planetName.textContent = `Variante-${String((seed % 899) + 100)}`;
+      planetDesc.textContent = `Características ativas: ${labels}.${paradoxNote}`;
+    }
+
+    traitsGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".trait-btn");
+      if (!btn) return;
+      btn.classList.toggle("active");
+      drawPlanet();
+    });
+
+    document.getElementById("generateBtn").addEventListener("click", drawPlanet);
+
+    document.getElementById("randomBtn").addEventListener("click", () => {
+      const buttons = [...traitsGrid.querySelectorAll(".trait-btn")];
+      buttons.forEach((b) => b.classList.remove("active"));
+      const count = 2 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < count; i++) {
+        buttons[Math.floor(Math.random() * buttons.length)].classList.add("active");
+      }
+      drawPlanet();
+    });
+
+    drawPlanet();
+  </script>
+</body>
+</html>
