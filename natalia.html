@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natalia Rampasso de Carvalho - Vida Marinha</title>
+    <style>
+        /* Estilos Gerais e Paleta Azul Marinho & Branco */
+        :root {
+            --azul-marinho: #0a2540;
+            --azul-oceano: #1d4e89;
+            --azul-claro: #e6f2ff;
+            --areia: #fdfbf7;
+            --branco: #ffffff;
+            --texto-escuro: #1e293b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--areia);
+            color: var(--texto-escuro);
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho / Apresentação */
+        header {
+            background: linear-gradient(135deg, var(--azul-marinho) 0%, var(--azul-oceano) 100%);
+            color: var(--branco);
+            text-align: center;
+            padding: 60px 20px 80px;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        header .subtitulo {
+            font-size: 1.15rem;
+            background-color: rgba(255, 255, 255, 0.15);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 25px;
+            margin-top: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Efeito de Onda no Rodapé do Cabeçalho */
+        .onda-divisor {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        .onda-divisor svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 45px;
+        }
+
+        .onda-divisor .shape-fill {
+            fill: var(--areia);
+        }
+
+        /* Container Principal */
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Seção de Introdução */
+        .intro {
+            background-color: var(--branco);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(10, 37, 64, 0.08);
+            text-align: center;
+            margin-bottom: 40px;
+            border-top: 5px solid var(--azul-marinho);
+        }
+
+        .intro h2 {
+            color: var(--azul-marinho);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        /* Grade de Animais Marinhos */
+        .galeria-titulo {
+            text-align: center;
+            color: var(--azul-marinho);
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background-color: var(--branco);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(10, 37, 64, 0.08);
+            transition: transform 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-conteudo {
+            padding: 20px;
+        }
+
+        .card-conteudo h3 {
+            color: var(--azul-marinho);
+            margin-bottom: 10px;
+            font-size: 1.35rem;
+        }
+
+        .card-conteudo p {
+            font-size: 0.95rem;
+            color: #475569;
+        }
+
+        /* Seção de Curiosidades */
+        .curiosidades {
+            background-color: var(--azul-claro);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 6px solid var(--azul-marinho);
+            margin-bottom: 40px;
+        }
+
+        .curiosidades h2 {
+            color: var(--azul-marinho);
+            margin-bottom: 15px;
+        }
+
+        .curiosidades ul {
+            list-style-type: none;
+        }
+
+        .curiosidades li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .curiosidades li::before {
+            content: "🌊";
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--azul-marinho);
+            color: var(--branco);
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Natalia Rampasso de Carvalho</h1>
+        <p class="subtitulo">Estudante do 2º ano — E.E. Joana Motta</p>
+        
+        <div class="onda-divisor">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h2>Explorando o Mundo Marinho</h2>
+            <p>Olá! Seja bem-vindo à minha página pessoal. Aqui compartilho um pouco da minha paixão pelo oceano, pelas praias e pela incrível diversidade de animais marinhos que habitam as águas do nosso planeta.</p>
+        </section>
+
+        <h2 class="galeria-titulo">Animais Fascinantes do Oceano</h2>
+
+        <section class="cards-container">
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1518467166778-b88f373ffec7?auto=format&fit=crop&w=800&q=80" alt="Tartaruga marinha nadando no oceano">
+                <div class="card-conteudo">
+                    <h3>Tartarugas Marinhas</h3>
+                    <p>Viajantes antigas dos mares, as tartarugas marinhas atravessam oceanos inteiros e desempenham um papel essencial na saúde dos recifes de coral e das pradarias marinhas.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1570481662006-a3a1374699e8?auto=format&fit=crop&w=800&q=80" alt="Golfinhos nadando em águas cristalinas">
+                <div class="card-conteudo">
+                    <h3>Golfinhos</h3>
+                    <p>Conhecidos por sua inteligência e comportamento social, os golfinhos vivem em grupos e utilizam a ecolocalização para navegar e caçar nas profundezas do mar.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?auto=format&fit=crop&w=800&q=80" alt="Baleia saltando no oceano">
+                <div class="card-conteudo">
+                    <h3>Baleias</h3>
+                    <p>Os maiores animais do planeta encantam com seus cantos subaquáticos e longas migrações entre águas geladas e mares tropicais.</p>
+                </div>
+            </article>
+        </section>
+
+        <section class="curiosidades">
+            <h2>Curiosidades sobre o Mar</h2>
+            <ul>
+                <li>Mais de 70% da superfície da Terra é coberta pelos oceanos.</li>
+                <li>Os recifes de coral abrigam cerca de 25% de toda a vida marinha conhecida.</li>
+                <li>As águas-vivas existem nos oceanos há mais de 500 milhões de anos, antes mesmo dos dinossauros.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Desenvolvido por Natalia Rampasso de Carvalho • 2º Ano - E.E. Joana Motta</p>
+    </footer>
+
+</body>
+</html>

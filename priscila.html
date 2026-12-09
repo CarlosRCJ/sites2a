@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz da Pri Martins</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #e0f7f4;
+            color: #1d4e49;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #ffffff;
+            max-width: 650px;
+            width: 100%;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(32, 178, 170, 0.15);
+            overflow: hidden;
+            border: 3px solid #80ded9;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4fd1c5, #38b2ac);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ffffff;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1.05rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-top: 5px;
+        }
+
+        .quiz-section {
+            padding: 30px 25px;
+        }
+
+        .intro-text {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            color: #2c7a7b;
+        }
+
+        .question-card {
+            background-color: #f0fdfa;
+            border: 2px solid #b2f5ea;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 25px;
+            transition: transform 0.2s ease;
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .question-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid #4fd1c5;
+        }
+
+        .question-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #234e52;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background-color: #ffffff;
+            border: 2px solid #81e6d9;
+            border-radius: 12px;
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #285e61;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background-color: #e6fffa;
+            border-color: #319795;
+            transform: translateX(4px);
+        }
+
+        .option-btn.correct {
+            background-color: #c6f6d5;
+            border-color: #38a169;
+            color: #22543d;
+        }
+
+        .option-btn.wrong {
+            background-color: #fed7d7;
+            border-color: #e53e3e;
+            color: #742a2a;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        .score-box {
+            text-align: center;
+            background-color: #e6fffa;
+            border: 2px dashed #38b2ac;
+            border-radius: 18px;
+            padding: 20px;
+            margin-top: 10px;
+        }
+
+        .score-box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .reset-btn {
+            margin-top: 15px;
+            background-color: #38b2ac;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .reset-btn:hover {
+            background-color: #2c7a7b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #f0fdfa;
+            font-size: 0.9rem;
+            color: #4a5568;
+            border-top: 1px solid #b2f5ea;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=400&q=80" alt="Foto de Perfil - Gatinho" class="avatar">
+            <h1>Oi, eu sou a Pri Martins!</h1>
+            <p>Estudante do 2º ano • E.E. Joana Motta</p>
+        </header>
+
+        <main class="quiz-section">
+            <p class="intro-text">Será que você me conhece mesmo? Responda ao quiz abaixo sobre os meus gostos pessoais!</p>
+
+            <div class="question-card" id="q1">
+                <div class="question-header">
+                    <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=300&q=80" alt="Gato" class="question-img">
+                    <div class="question-title">1. Qual é o meu animal favorito?</div>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer('q1', this, false)">Cachorros</button>
+                    <button class="option-btn" onclick="checkAnswer('q1', this, true)">Gatos</button>
+                    <button class="option-btn" onclick="checkAnswer('q1', this, false)">Coelhos</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="question-card" id="q2">
+                <div class="question-header">
+                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=300&q=80" alt="Música" class="question-img">
+                    <div class="question-title">2. Quais são os meus artistas musicais favoritos?</div>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer('q2', this, true)">Kamaitachi e Neffex</button>
+                    <button class="option-btn" onclick="checkAnswer('q2', this, false)">Billie Eilish e Imagine Dragons</button>
+                    <button class="option-btn" onclick="checkAnswer('q2', this, false)">Matuê e Charlie Brown Jr.</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="question-card" id="q3">
+                <div class="question-header">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80" alt="Hambúrguer" class="question-img">
+                    <div class="question-title">3. Qual dupla de comidas eu mais amo?</div>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer('q3', this, false)">Pizza e Sushi</button>
+                    <button class="option-btn" onclick="checkAnswer('q3', this, false)">Lasanha e Batata Frita</button>
+                    <button class="option-btn" onclick="checkAnswer('q3', this, true)">Hambúrguer e Parmegiana</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="score-box">
+                <h3>Sua Pontuação: <span id="score">0</span> / 3</h3>
+                <p id="score-message">Clique nas alternativas acima para testar seus conhecimentos!</p>
+                <button class="reset-btn" onclick="resetQuiz()">Jogar Novamente</button>
+            </div>
+        </main>
+
+        <footer>
+            Feito por Pri Martins • E.E. Joana Motta
+        </footer>
+    </div>
+
+    <script>
+        let score = 0;
+        let answered = { q1: false, q2: false, q3: false };
+
+        function checkAnswer(questionId, button, isCorrect) {
+            if (answered[questionId]) return;
+
+            answered[questionId] = true;
+            const card = document.getElementById(questionId);
+            const buttons = card.querySelectorAll('.option-btn');
+            const feedback = card.querySelector('.feedback');
+
+            buttons.forEach(btn => btn.disabled = true);
+
+            if (isCorrect) {
+                button.classList.add('correct');
+                feedback.textContent = "Acertou! Você me conhece super bem ✨";
+                feedback.style.color = "#2f855a";
+                score++;
+            } else {
+                button.classList.add('wrong');
+                feedback.textContent = "Ops, não foi dessa vez!";
+                feedback.style.color = "#c53030";
+            }
+
+            feedback.style.display = "block";
+            updateScore();
+        }
+
+        function updateScore() {
+            document.getElementById('score').textContent = score;
+            const totalAnswered = Object.values(answered).filter(Boolean).length;
+            const msg = document.getElementById('score-message');
+
+            if (totalAnswered === 3) {
+                if (score === 3) {
+                    msg.textContent = "Incrível! Você acertou tudo sobre mim! 🎉";
+                } else if (score === 2) {
+                    msg.textContent = "Quase lá! Você já sabe bastante sobre os meus gostos 😄";
+                } else {
+                    msg.textContent = "Parece que precisamos conversar mais para você me conhecer melhor! 😅";
+                }
+            }
+        }
+
+        function resetQuiz() {
+            score = 0;
+            answered = { q1: false, q2: false, q3: false };
+            document.getElementById('score').textContent = "0";
+            document.getElementById('score-message').textContent = "Clique nas alternativas acima para testar seus conhecimentos!";
+
+            const allButtons = document.querySelectorAll('.option-btn');
+            allButtons.forEach(btn => {
+                btn.disabled = false;
+                btn.classList.remove('correct', 'wrong');
+            });
+
+            const allFeedbacks = document.querySelectorAll('.feedback');
+            allFeedbacks.forEach(fb => fb.style.display = "none");
+        }
+    </script>
+</body>
+</html>
