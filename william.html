@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>William | 2º Ano A - E.E. Joana Motta</title>
+    <!-- Fontes temáticas de Velho Oeste do Google Fonts -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+   
+    <style>
+        /* Paleta de Cores:
+           Amarelo Manteiga: #F3E5AB e #E6D08A
+           Vermelho Velho Oeste / Ferrugem: #8B1E1E e #5C1111
+           Marrom Madeira / Tinta Antiga: #2C1608
+        */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #5C1111;
+            /* Textura sutil de fundo simulando madeira/parede escura */
+            background-image: radial-gradient(#8B1E1E 1px, transparent 1px), radial-gradient(#3D0A0A 1px, #5C1111 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            font-family: 'Courier Prime', monospace;
+            color: #2C1608;
+            padding: 30px 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Container principal estilo Cartaz de Pergaminho */
+        .cartaz-oeste {
+            background-color: #F3E5AB; /* Amarelo Manteiga */
+            background-image: linear-gradient(to bottom, rgba(255,255,255,0.2), rgba(184, 150, 75, 0.25));
+            max-width: 850px;
+            width: 100%;
+            padding: 40px;
+            border: 8px double #8B1E1E;
+            outline: 4px solid #F3E5AB;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), inset 0 0 60px rgba(139, 30, 30, 0.2);
+            position: relative;
+        }
+
+        /* Ornamentos nos cantos */
+        .estrela-canto {
+            position: absolute;
+            font-size: 24px;
+            color: #8B1E1E;
+        }
+        .topo-esq { top: 10px; left: 15px; }
+        .topo-dir { top: 10px; right: 15px; }
+        .base-esq { bottom: 10px; left: 15px; }
+        .base-dir { bottom: 10px; right: 15px; }
+
+        /* Cabeçalho */
+        header {
+            text-align: center;
+            border-bottom: 4px solid #8B1E1E;
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+        }
+
+        .faixa-topo {
+            background-color: #8B1E1E;
+            color: #F3E5AB;
+            display: inline-block;
+            padding: 5px 20px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            border: 2px solid #2C1608;
+        }
+
+        h1 {
+            font-family: 'Rye', serif;
+            font-size: 3.2rem;
+            color: #8B1E1E;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0px #D4BA6A;
+            margin-bottom: 10px;
+        }
+
+        .apresentacao-aluno {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #2C1608;
+            background-color: #E6D08A;
+            padding: 12px 20px;
+            border: 2px dashed #8B1E1E;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        /* Imagem de Destaque (Link completo externo) */
+        .moldura-foto {
+            margin: 25px auto;
+            max-width: 650px;
+            border: 6px solid #8B1E1E;
+            padding: 6px;
+            background-color: #E6D08A;
+            box-shadow: 4px 4px 0px #2C1608;
+        }
+
+        .moldura-foto img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            /* Filtro sépia suave para dar aspecto antigo */
+            filter: sepia(35%) contrast(105%);
+        }
+
+        .legenda-foto {
+            text-align: center;
+            font-size: 0.85rem;
+            font-style: italic;
+            margin-top: 8px;
+            color: #5C1111;
+        }
+
+        /* Seções de Conteúdo */
+        section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-family: 'Rye', serif;
+            color: #8B1E1E;
+            font-size: 1.6rem;
+            border-bottom: 2px solid #8B1E1E;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        p {
+            line-height: 1.7;
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* Grade de Cards estilo Velho Oeste */
+        .grade-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card-oeste {
+            background-color: #E6D08A;
+            border: 3px solid #8B1E1E;
+            padding: 20px;
+            box-shadow: 4px 4px 0px #8B1E1E;
+        }
+
+        .card-oeste h3 {
+            font-family: 'Rye', serif;
+            color: #8B1E1E;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            text-align: center;
+            border-bottom: 1px dashed #8B1E1E;
+            padding-bottom: 5px;
+        }
+
+        .card-oeste ul {
+            list-style-type: none;
+        }
+
+        .card-oeste li {
+            padding: 6px 0;
+            border-bottom: 1px dotted rgba(139, 30, 30, 0.3);
+        }
+
+        .card-oeste li::before {
+            content: "★ ";
+            color: #8B1E1E;
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 4px double #8B1E1E;
+            font-size: 0.95rem;
+            color: #5C1111;
+            font-weight: bold;
+        }
+
+        /* Responsividade para celulares */
+        @media (max-width: 600px) {
+            .cartaz-oeste {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            .moldura-foto img {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cartaz-oeste">
+        <!-- Estrelas decorativas nos cantos -->
+        <span class="estrela-canto topo-esq">★</span>
+        <span class="estrela-canto topo-dir">★</span>
+        <span class="estrela-canto base-esq">★</span>
+        <span class="estrela-canto base-dir">★</span>
+
+        <!-- Cabeçalho com a apresentação solicitada -->
+        <header>
+            <div class="faixa-topo">Crônicas da Fronteira</div>
+            <h1>William</h1>
+            <div class="apresentacao-aluno">
+                Aluno da Escola E.E. Joana Motta &bull; Estudante do 2º Ano A
+            </div>
+        </header>
+
+        <!-- Imagem externa com URL completa -->
+        <div class="moldura-foto">
+            <img src="https://unsplash.com" alt="Paisagem clássica do Velho Oeste com cânions e deserto">
+            <div class="legenda-foto">Terras indomáveis do Velho Oeste — Arquivo Histórico</div>
+        </div>
+
+        <!-- Seção Sobre Mim -->
+        <section>
+            <h2><span>🤠</span> Sobre o Viajante</h2>
+            <p>
+                Saudações, forasteiro! Seja bem-vindo ao meu espaço pessoal na rede. Meu nome é <strong>William</strong>, sou estudante do <strong>2º ano A</strong> na <strong>Escola E.E. Joana Motta</strong>.
+            </p>
+            <p>
+                Esta página foi forjada com inspiração nos antigos cartazes e jornais do Velho Oeste, combinando tons de amarelo manteiga envelhecido e vermelho ferrugem para contar um pouco sobre minha jornada escolar, meus interesses e projetos.
+            </p>
+        </section>
+
+        <!-- Seção de Destaques / Interesses -->
+        <section>
+            <h2><span>🐎</span> Registro de Atividades</h2>
+            <div class="grade-info">
+                <div class="card-oeste">
+                    <h3>Vida Escolar</h3>
+                    <ul>
+                        <li><strong>Escola:</strong> E.E. Joana Motta</li>
+                        <li><strong>Turma:</strong> 2º Ano A</li>
+                        <li><strong>Foco:</strong> Aprendizado e Tecnologia</li>
+                        <li><strong>Status:</strong> Em busca de novos desafios</li>
+                    </ul>
+                </div>
+
+                <div class="card-oeste">
+                    <h3>Interesses</h3>
+                    <ul>
+                        <li>História e estética Velho Oeste</li>
+                        <li>Desenvolvimento Web (HTML & CSS)</li>
+                        <li>Música e Cultura Clássica</li>
+                        <li>Exploração de novas ideias</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Segunda imagem externa com URL completa -->
+        <div class="moldura-foto">
+            <img src="https://unsplash.com" alt="Estrada antiga no deserto do Oeste">
+            <div class="legenda-foto">A trilha segue adiante — Novos conhecimentos a cada dia</div>
+        </div>
+
+        <!-- Rodapé -->
+        <footer>
+            <p>★ William &bull; 2º Ano A &bull; Escola E.E. Joana Motta ★</p>
+            <p style="font-size: 0.8rem; margin-top: 5px;">Edição Especial Velho Oeste</p>
+        </footer>
+    </div>
+
+</body>
+</html>

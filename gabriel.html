@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabigabi Gubigubi | Catálogo de Terror</title>
+    <style>
+        /* Reset e Variáveis de Cores (Tons Frios Escuros + Detalhes em Vermelho) */
+        :root {
+            --bg-main: #080b10;
+            --bg-secondary: #0f151e;
+            --bg-card: #141c27;
+            --text-primary: #e6edf3;
+            --text-muted: #8b9bb4;
+            --accent-red: #d90429;
+            --accent-red-hover: #ff1e42;
+            --border-cold: #1e293b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* Cabeçalho / Navegação */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 18px 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(180deg, rgba(8,11,16,0.95) 0%, rgba(8,11,16,0.6) 70%, transparent 100%);
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--accent-red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(217, 4, 41, 0.5);
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent-red);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-profile img {
+            width: 38px;
+            height: 38px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 2px solid var(--accent-red);
+        }
+
+        /* Banner Principal (Destaque) */
+        .hero {
+            position: relative;
+            height: 82vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0 4%;
+            background-image: linear-gradient(90deg, #080b10 15%, rgba(8, 11, 16, 0.65) 55%, rgba(8, 11, 16, 0.2) 100%),
+                              linear-gradient(0deg, #080b10 5%, transparent 40%),
+                              url('https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 580px;
+            margin-top: 60px;
+        }
+
+        .badge-top {
+            display: inline-block;
+            background-color: rgba(217, 4, 41, 0.2);
+            border: 1px solid var(--accent-red);
+            color: var(--accent-red-hover);
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.9);
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            align-items: center;
+        }
+
+        .age-rating {
+            border: 1px solid var(--accent-red);
+            color: var(--accent-red);
+            padding: 1px 6px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: #cbd5e1;
+            margin-bottom: 28px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 26px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+        }
+
+        .btn-play {
+            background-color: var(--accent-red);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(217, 4, 41, 0.4);
+        }
+
+        .btn-play:hover {
+            background-color: var(--accent-red-hover);
+            transform: scale(1.03);
+        }
+
+        .btn-info {
+            background-color: rgba(30, 41, 59, 0.8);
+            color: var(--text-primary);
+            border: 1px solid var(--border-cold);
+        }
+
+        .btn-info:hover {
+            background-color: rgba(51, 65, 85, 0.9);
+        }
+
+        /* Seções do Catálogo */
+        main {
+            padding: 20px 4% 60px 4%;
+            position: relative;
+            z-index: 10;
+            margin-top: -40px;
+        }
+
+        .category-section {
+            margin-bottom: 45px;
+        }
+
+        .category-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-title::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 22px;
+            background-color: var(--accent-red);
+            border-radius: 2px;
+        }
+
+        /* Grade / Carrossel de Filmes */
+        .movie-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .movie-card {
+            background-color: var(--bg-card);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-cold);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--accent-red);
+            box-shadow: 0 10px 25px rgba(217, 4, 41, 0.25);
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 310px;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.9);
+            transition: filter 0.3s;
+        }
+
+        .movie-card:hover img {
+            filter: brightness(1.05);
+        }
+
+        .movie-info {
+            padding: 14px;
+            background: linear-gradient(180deg, var(--bg-card) 0%, #0b0f17 100%);
+        }
+
+        .movie-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .movie-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .match-score {
+            color: var(--accent-red-hover);
+            font-weight: 700;
+        }
+
+        /* Seção Sobre o Curador (Página Pessoal) */
+        .about-curator {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-cold);
+            border-left: 4px solid var(--accent-red);
+            border-radius: 8px;
+            padding: 30px;
+            margin-top: 50px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .about-curator img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-red);
+            box-shadow: 0 0 20px rgba(217, 4, 41, 0.3);
+        }
+
+        .curator-text {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .curator-text h2 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .curator-text span {
+            color: var(--accent-red);
+        }
+
+        .curator-text p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #05070a;
+            border-top: 1px solid var(--border-cold);
+            text-align: center;
+            padding: 30px 4%;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        footer strong {
+            color: var(--accent-red);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .movie-row {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+            .movie-card img {
+                height: 240px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <a href="#" class="logo">Gabigabi Gubigubi</a>
+        <nav>
+            <ul>
+                <li><a href="#destaques" class="active">Início</a></li>
+                <li><a href="#slasher">Slashers &amp; Clássicos</a></li>
+                <li><a href="#sobrenatural">Terror Sobrenatural</a></li>
+                <li><a href="#sobre">Curadoria Pessoal</a></li>
+            </ul>
+        </nav>
+        <div class="user-profile">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Perfil Gabigabi Gubigubi">
+        </div>
+    </header>
+
+    <!-- Banner Principal -->
+    <section class="hero" id="destaques">
+        <div class="hero-content">
+            <span class="badge-top">Destaque da Madrugada</span>
+            <h1>A Casa das Sombras Frias</h1>
+            <div class="hero-meta">
+                <span class="match-score">98% Sinistro</span>
+                <span>2025</span>
+                <span class="age-rating">18+</span>
+                <span>2h 14min</span>
+            </div>
+            <p>Isolados por uma nevasca interminável em uma mansão abandonada, um grupo de amigos descobre que o frio lá fora não é a única coisa tentando congelar o sangue deles.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-play">▶ Assistir Agora</button>
+                <button class="btn btn-info">ⓘ Mais Detalhes</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo -->
+    <main>
+        <section class="category-section" id="slasher">
+            <h2 class="category-title">Favoritos do Gabigabi Gubigubi</h2>
+            <div class="movie-row">
+                <article class="movie-card">
+                    <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=600&q=80" alt="O Nevoeiro Carmesim">
+                    <div class="movie-info">
+                        <div class="movie-title">O Nevoeiro Carmesim</div>
+                        <div class="movie-details">
+                            <span class="match-score">96% Terror</span>
+                            <span>2024 • Slasher</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="movie-card">
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80" alt="Sussurros no Porão">
+                    <div class="movie-info">
+                        <div class="movie-title">Sussurros no Porão</div>
+                        <div class="movie-details">
+                            <span class="match-score">94% Terror</span>
+                            <span>2023 • Suspense</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="movie-card">
+                    <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=600&q=80" alt="A Última Sessão">
+                    <div class="movie-info">
+                        <div class="movie-title">A Última Sessão</div>
+                        <div class="movie-details">
+                            <span class="match-score">91% Terror</span>
+                            <span>2022 • Cult</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="movie-card">
+                    <img src="https://images.unsplash.com/photo-1505635552518-3448ff116af3?auto=format&fit=crop&w=600&q=80" alt="Bosque Sem Saída">
+                    <div class="movie-info">
+                        <div class="movie-title">Bosque Sem Saída</div>
+                        <div class="movie-details">
+                            <span class="match-score">97% Terror</span>
+                            <span>2025 • Sobrevivência</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="category-section" id="sobrenatural">
+            <h2 class="category-title">Terror Sobrenatural &amp; Psicológico</h2>
+            <div class="movie-row">
+                <article class="movie-card">
+                    <img src="https://images.unsplash.com/photo-1516541196182-6bdb0516ed27?auto=format&fit=crop&w=600&q=80" alt="Ecos do Abismo">
+                    <div class="movie-info">
+                        <div class="movie-title">Ecos do Abismo</div>
+                        <div class="movie-details">
+                            <span class="match-score">95% Terror</span>
+                            <span>2024 • Sobrenatural</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="movie-card">
+                    <img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=600&q=80" alt="Ritual da Meia-Noite">
+                    <div class="movie-info">
+                        <div class="movie-title">Ritual da Meia-Noite</div>
+                        <div class="movie-details">
+                            <span class="match-score">89% Terror</span>
+                            <span>2021 • Ocultismo</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="movie-card">
+                    <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&q=80" alt="Olhos na Escuridão">
+                    <div class="movie-info">
+                        <div class="movie-title">Olhos na Escuridão</div>
+                        <div class="movie-details">
+                            <span class="match-score">93% Terror</span>
+                            <span>2023 • Psicológico</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="movie-card">
+                    <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=80" alt="O Quarto 404">
+                    <div class="movie-info">
+                        <div class="movie-title">O Quarto 404</div>
+                        <div class="movie-details">
+                            <span class="match-score">99% Terror</span>
+                            <span>2026 • Exclusivo</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Seção Pessoal -->
+        <section class="about-curator" id="sobre">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Foto do Curador">
+            <div class="curator-text">
+                <h2>Bem-vindo ao universo <span>Gabigabi Gubigubi</span></h2>
+                <p>Esta é a minha página pessoal dedicada aos maiores arrepios do cinema. Aqui eu reúno meus filmes de terror favoritos, recomendações noturnas e clássicos sombrios selecionados a dedo para quem gosta de assistir no escuro.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>© 2026 <strong>Gabigabi Gubigubi</strong> — Página Pessoal &amp; Catálogo de Terror. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crônicas de Fantasia — Por Laura</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-pergaminho: #f7efe5;
+            --bg-card: #fffaf4;
+            --vermelho-real: #7a1c24;
+            --vermelho-escuro: #4a0e13;
+            --rosa-antigo: #d48c94;
+            --rosa-suave: #f3dce0;
+            --dourado: #c59b27;
+            --dourado-brilho: #e5c158;
+            --texto-escuro: #3b2826;
+            --texto-suave: #6e524f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-pergaminho);
+            background-image: radial-gradient(circle at top right, var(--rosa-suave) 0%, transparent 45%),
+                              radial-gradient(circle at bottom left, #ebd9c8 0%, transparent 50%);
+            color: var(--texto-escuro);
+            font-family: 'Quicksand', sans-serif;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--vermelho-escuro) 0%, var(--vermelho-real) 100%);
+            color: var(--bg-pergaminho);
+            text-align: center;
+            padding: 3.5rem 1.5rem;
+            border-bottom: 4px solid var(--dourado);
+            box-shadow: 0 4px 20px rgba(74, 14, 19, 0.25);
+            position: relative;
+        }
+
+        .ornamento {
+            color: var(--dourado-brilho);
+            font-size: 1.5rem;
+            letter-spacing: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.6rem;
+            color: var(--dourado-brilho);
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+            margin-bottom: 1rem;
+        }
+
+        .perfil-laura {
+            background: rgba(255, 250, 244, 0.12);
+            border: 1px solid var(--dourado);
+            border-radius: 50px;
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            backdrop-filter: blur(5px);
+            margin-top: 0.5rem;
+        }
+
+        .perfil-laura p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-style: italic;
+            color: #fff6f7;
+        }
+
+        .perfil-laura strong {
+            color: var(--dourado-brilho);
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+
+        h2.titulo-secao {
+            font-family: 'Cinzel', serif;
+            color: var(--vermelho-real);
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitulo-secao {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            text-align: center;
+            color: var(--texto-suave);
+            margin-bottom: 2.5rem;
+            font-style: italic;
+        }
+
+        .podio-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .podio-card {
+            background: var(--bg-card);
+            border: 2px solid var(--dourado);
+            border-radius: 16px 16px 8px 8px;
+            padding: 1.5rem;
+            text-align: center;
+            width: 280px;
+            box-shadow: 0 8px 20px rgba(122, 28, 36, 0.08);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .podio-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .podio-1 {
+            order: 2;
+            border-width: 3px;
+            background: linear-gradient(to bottom, #fffdf9, var(--rosa-suave));
+            padding-bottom: 2.5rem;
+            box-shadow: 0 12px 28px rgba(197, 155, 39, 0.25);
+        }
+
+        .podio-2 { order: 1; }
+        .podio-3 { order: 3; }
+
+        .coroa-badge {
+            background: var(--vermelho-real);
+            color: var(--dourado-brilho);
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            border: 1px solid var(--dourado);
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .podio-card img {
+            width: 130px;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid var(--dourado);
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .podio-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--vermelho-escuro);
+            margin-bottom: 0.3rem;
+        }
+
+        .votos-contador {
+            color: var(--texto-suave);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .btn-votar {
+            background: linear-gradient(to right, var(--vermelho-real), #9e2a35);
+            color: #fff;
+            border: 1px solid var(--dourado);
+            padding: 0.6rem 1.4rem;
+            border-radius: 25px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-votar:hover {
+            background: var(--dourado);
+            color: var(--vermelho-escuro);
+        }
+
+        .busca-box {
+            max-width: 600px;
+            margin: 0 auto 2.5rem auto;
+            position: relative;
+        }
+
+        .busca-box input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border-radius: 30px;
+            border: 2px solid var(--rosa-antigo);
+            background-color: var(--bg-card);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            color: var(--texto-escuro);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .busca-box input:focus {
+            border-color: var(--dourado);
+        }
+
+        .grid-livros {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .livro-card {
+            background: var(--bg-card);
+            border: 1px solid var(--rosa-antigo);
+            border-radius: 14px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 5px 15px rgba(59, 40, 38, 0.06);
+        }
+
+        .livro-topo {
+            display: flex;
+            gap: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .livro-topo img {
+            width: 95px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid var(--dourado);
+            flex-shrink: 0;
+        }
+
+        .livro-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            color: var(--vermelho-real);
+            line-height: 1.2;
+            margin-bottom: 0.3rem;
+        }
+
+        .livro-autor {
+            font-size: 0.9rem;
+            color: var(--texto-suave);
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .tag-subgenero {
+            background: var(--rosa-suave);
+            color: var(--vermelho-escuro);
+            font-size: 0.78rem;
+            padding: 0.2rem 0.7rem;
+            border-radius: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .livro-sinopse {
+            font-size: 0.92rem;
+            color: var(--texto-escuro);
+            margin-bottom: 1rem;
+        }
+
+        .secao-opinioes {
+            background: var(--bg-card);
+            border: 2px solid var(--rosa-antigo);
+            border-radius: 18px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 25px rgba(122, 28, 36, 0.07);
+        }
+
+        .form-opiniao {
+            display: grid;
+            gap: 1rem;
+            max-width: 650px;
+            margin: 0 auto 2.5rem auto;
+        }
+
+        .form-opiniao input,
+        .form-opiniao select,
+        .form-opiniao textarea {
+            width: 100%;
+            padding: 0.85rem 1.2rem;
+            border: 1px solid var(--rosa-antigo);
+            border-radius: 10px;
+            background: #fff;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.95rem;
+            color: var(--texto-escuro);
+        }
+
+        .form-opiniao button {
+            background: var(--vermelho-real);
+            color: var(--dourado-brilho);
+            border: 1px solid var(--dourado);
+            padding: 0.9rem;
+            border-radius: 25px;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .form-opiniao button:hover {
+            background: var(--vermelho-escuro);
+        }
+
+        .mural-comentarios {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .comentario-card {
+            background: var(--bg-pergaminho);
+            border-left: 4px solid var(--dourado);
+            padding: 1.2rem;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .comentario-card h4 {
+            color: var(--vermelho-real);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+        }
+
+        .comentario-livro {
+            font-size: 0.85rem;
+            color: var(--dourado);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            color: var(--texto-suave);
+            border-top: 1px solid var(--rosa-antigo);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+        }
+
+        @media (max-width: 768px) {
+            .podio-1 { order: 1; }
+            .podio-2 { order: 2; }
+            .podio-3 { order: 3; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="ornamento">✦ ♛ ✦</div>
+        <h1>Biblioteca Encantada de Fantasia</h1>
+        <div class="perfil-laura">
+            <p>Bem-vindos ao meu reino literário! Eu sou <strong>Laura</strong>, estudante do <strong>2º ano</strong> da <strong>Escola E.E. Joana Motta</strong>.</p>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <section>
+            <h2 class="titulo-secao">♛ Pódio Real do Mês ♛</h2>
+            <p class="subtitulo-secao">Vote no seu livro de fantasia favorito para coroar o mais lido da corte</p>
+
+            <div class="podio-wrapper">
+                <div class="podio-card podio-2">
+                    <span class="coroa-badge">2º Lugar • Prata</span>
+                    <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80" alt="Capa O Príncipe Cruel">
+                    <h3>O Príncipe Cruel</h3>
+                    <p class="votos-contador" id="votos-2">142 votos</p>
+                    <button class="btn-votar" onclick="votar(2)">✦ Votar neste livro</button>
+                </div>
+
+                <div class="podio-card podio-1">
+                    <span class="coroa-badge">♛ 1º Lugar • Coroa de Ouro</span>
+                    <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=400&q=80" alt="Capa Corte de Espinhos e Rosas">
+                    <h3>Corte de Espinhos e Rosas</h3>
+                    <p class="votos-contador" id="votos-1">198 votos</p>
+                    <button class="btn-votar" onclick="votar(1)">✦ Votar neste livro</button>
+                </div>
+
+                <div class="podio-card podio-3">
+                    <span class="coroa-badge">3º Lugar • Bronze</span>
+                    <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=400&q=80" alt="Capa Trono de Vidro">
+                    <h3>Trono de Vidro</h3>
+                    <p class="votos-contador" id="votos-3">115 votos</p>
+                    <button class="btn-votar" onclick="votar(3)">✦ Votar neste livro</button>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="titulo-secao">Pergaminhos & Catálogo de Fantasia</h2>
+            <p class="subtitulo-secao">Explore mundos mágicos, reinos antigos e romances épicos</p>
+
+            <div class="busca-box">
+                <input type="text" id="campoBusca" onkeyup="filtrarLivros()" placeholder="Buscar livro por título, autor ou tema (ex: fadas, dragões, corte)...">
+            </div>
+
+            <div class="grid-livros" id="listaLivros">
+                <div class="livro-card">
+                    <div class="livro-topo">
+                        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=300&q=80" alt="Corte de Espinhos e Rosas">
+                        <div class="livro-info">
+                            <h3>Corte de Espinhos e Rosas</h3>
+                            <p class="livro-autor">Sarah J. Maas</p>
+                            <span class="tag-subgenero">Alta Fantasia • Fadas</span>
+                        </div>
+                    </div>
+                    <p class="livro-sinopse">Uma caçadora mortal é levada para uma terra mágica e traiçoeira após abater uma criatura da floresta.</p>
+                </div>
+
+                <div class="livro-card">
+                    <div class="livro-topo">
+                        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=300&q=80" alt="O Príncipe Cruel">
+                        <div class="livro-info">
+                            <h3>O Príncipe Cruel</h3>
+                            <p class="livro-autor">Holly Black</p>
+                            <span class="tag-subgenero">Intrigas da Corte</span>
+                        </div>
+                    </div>
+                    <p class="livro-sinopse">Uma jovem mortal precisa conquistar seu lugar na perigosa Alta Corte das Fadas enfrentando o príncipe Cardan.</p>
+                </div>
+
+                <div class="livro-card">
+                    <div class="livro-topo">
+                        <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=300&q=80" alt="Trono de Vidro">
+                        <div class="livro-info">
+                            <h3>Trono de Vidro</h3>
+                            <p class="livro-autor">Sarah J. Maas</p>
+                            <span class="tag-subgenero">Medieval • Magia</span>
+                        </div>
+                    </div>
+                    <p class="livro-sinopse">Uma assassina lendária recebe a chance de conquistar sua liberdade vencendo um torneio mortal no castelo de cristal.</p>
+                </div>
+
+                <div class="livro-card">
+                    <div class="livro-topo">
+                        <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=300&q=80" alt="Quarta Asa">
+                        <div class="livro-info">
+                            <h3>Quarta Asa</h3>
+                            <p class="livro-autor">Rebecca Yarros</p>
+                            <span class="tag-subgenero">Dragões • Romance</span>
+                        </div>
+                    </div>
+                    <p class="livro-sinopse">Em um colégio de guerra brutal, jovens treinam para se tornarem cavaleiros de dragões onde apenas os mais fortes sobrevivem.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao-opinioes">
+            <h2 class="titulo-secao">Mural de Críticas da Corte</h2>
+            <p class="subtitulo-secao">Deixe sua opinião, resenha ou teoria sobre suas leituras</p>
+
+            <form class="form-opiniao" onsubmit="adicionarOpiniao(event)">
+                <input type="text" id="nomeLeitor" placeholder="Seu nome ou apelido literário" required>
+                <select id="livroOpiniao" required>
+                    <option value="">Escolha o livro sobre o qual deseja comentar...</option>
+                    <option value="Corte de Espinhos e Rosas">Corte de Espinhos e Rosas</option>
+                    <option value="O Príncipe Cruel">O Príncipe Cruel</option>
+                    <option value="Trono de Vidro">Trono de Vidro</option>
+                    <option value="Quarta Asa">Quarta Asa</option>
+                </select>
+                <textarea id="textoOpiniao" rows="3" placeholder="Escreva sua crítica ou opinião..." required></textarea>
+                <button type="submit">✦ Publicar no Pergaminho</button>
+            </form>
+
+            <div class="mural-comentarios" id="muralComentarios">
+                <div class="comentario-card">
+                    <h4>Laura (Criadora)</h4>
+                    <div class="comentario-livro">Sobre: O Príncipe Cruel</div>
+                    <p>"Amei a ambientação medieval sombria e as reviravoltas políticas da corte. A protagonista é super estratégica!"</p>
+                </div>
+                <div class="comentario-card">
+                    <h4>Helena M.</h4>
+                    <div class="comentario-livro">Sobre: Corte de Espinhos e Rosas</div>
+                    <p>"A mistura de romance delicado com magia antiga me prendeu do início ao fim. Recomendo muito!"</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>✦ Desenvolvido com carinho por Laura • 2º Ano — E.E. Joana Motta ✦</p>
+    </footer>
+
+    <script>
+        const votos = { 1: 198, 2: 142, 3: 115 };
+
+        function votar(id) {
+            votos[id]++;
+            document.getElementById(`votos-${id}`).innerText = `${votos[id]} votos`;
+            alert("Seu voto foi registrado no pódio real!");
+        }
+
+        function filtrarLivros() {
+            const termo = document.getElementById('campoBusca').value.toLowerCase();
+            const cards = document.querySelectorAll('.livro-card');
+
+            cards.forEach(card => {
+                const texto = card.innerText.toLowerCase();
+                card.style.display = texto.includes(termo) ? 'flex' : 'none';
+            });
+        }
+
+        function adicionarOpiniao(event) {
+            event.preventDefault();
+            const nome = document.getElementById('nomeLeitor').value;
+            const livro = document.getElementById('livroOpiniao').value;
+            const texto = document.getElementById('textoOpiniao').value;
+
+            const mural = document.getElementById('muralComentarios');
+            const novoCard = document.createElement('div');
+            novoCard.className = 'comentario-card';
+            novoCard.innerHTML = `
+                <h4>${nome}</h4>
+                <div class="comentario-livro">Sobre: ${livro}</div>
+                <p>"${texto}"</p>
+            `;
+
+            mural.prepend(novoCard);
+            event.target.reset();
+        }
+    </script>
+
+</body>
+</html>
