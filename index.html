@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Sites - Turma 2A</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: #1f2937;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Menu Lateral */
+        .sidebar {
+            width: 240px;
+            background-color: #1e293b;
+            color: #ffffff;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .sidebar h2 {
+            font-size: 1.25rem;
+            margin-bottom: 30px;
+            color: #38bdf8;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 15px;
+        }
+
+        .sidebar nav p {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .sidebar-info {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            background: #0f172a;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        /* Conteúdo Principal */
+        .main-content {
+            flex: 1;
+            padding: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header h1 {
+            font-size: 1.75rem;
+            color: #0f172a;
+        }
+
+        .header span {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        /* Barra de Pesquisa e Resumo */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            padding: 16px 24px;
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 24px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: #2563eb;
+        }
+
+        .stats {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #2563eb;
+            background: #eff6ff;
+            padding: 8px 16px;
+            border-radius: 6px;
+        }
+
+        /* Grade de Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #2563eb;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .card-title h3 {
+            font-size: 1.1rem;
+            color: #1e293b;
+        }
+
+        .card-title small {
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+
+        .status {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #15803d;
+            background-color: #dcfce7;
+            padding: 3px 8px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            width: fit-content;
+        }
+
+        .btn {
+            display: block;
+            text-align: center;
+            background-color: #2563eb;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                padding: 16px 20px;
+            }
+            .sidebar h2 {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div>
+            <h2>Painel Sites 2A</h2>
+            <nav>
+                <p>Repositório</p>
+                <span>CarlosRCJ / sites2a</span>
+            </nav>
+        </div>
+        <div class="sidebar-info">
+            Sistema básico de acesso rápido às páginas publicadas pelos alunos.
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="header">
+            <div>
+                <h1>Gestão de Projetos Web</h1>
+                <span>Selecione um aluno abaixo para visualizar a página HTML</span>
+            </div>
+        </div>
+
+        <div class="top-bar">
+            <div class="search-box">
+                <input type="text" id="filtro" placeholder="Filtrar aluno por nome..." onkeyup="filtrarCards()">
+            </div>
+            <div class="stats" id="contador">
+                Total: 14 páginas
+            </div>
+        </div>
+
+        <div class="grid" id="lista-alunos">
+            <div class="card" data-nome="emilly">
+                <div>
+                    <div class="card-header">
+                        <div class="avatar">E</div>
+                        <div class="card-title">
+                            <h3>Emilly</h3>
+                            <small>emilly.html</small>
+                        </div>
+                    </div>
+                    <span class="status">Publicado</span>
+                </div>
+                <a href="emilly.html" class="btn">Acessar Página</a>
+            </div>
+
+            <div class="card" data-nome="emily">
+                <div>
+                    <div class="card-header">
+                        <div class="avatar">E</div>
+                        <div class="card-title">
+                            <h3>Emily</h3>
+                            <small>emily.html</small>
+                        </div>
+                    </div>
+                    <span class="status">Publicado</span>
+                </div>
+                <a href="emily.html" class="btn">Acessar Página</a>
+            </div>
+
+            <div class="card" data-nome="gabriel">
+                <div>
+                    <div class="card-header">
+                        <div class="avatar">G</div>
+                        <div class="card-title">
+                            <h3>Gabriel</h3>
+                            <small>gabriel.html</small>
+                        </div>
+                    </div>
+                    <span class="status">Publicado</span>
+                </div>
+                <a href="gabriel.html" class="btn">Acessar Página</a>
+            </div>
+
+            <div class="card" data-nome="laura">
+                <div>
+                    <div class="card-header">
+                        <div class="avatar">L</div>
+                        <div class="card-title">
+                            <h3>Laura</h3>
+                            <small>laura.html</small>
+                        </div>
+                    </div>
+                    <span class="status">Publicado</span>
+                </div>
+                <a href="laura.html" class="btn">Acessar Página</a>
+            </div>
+
+            <div class="card" data-nome="lucas">
+                <div>
+                    <div class="card-header">
+                        <div class="avatar">L</div>
+                        <div class="card-title">
+                            <h3>Lucas</h3>
+                            <small>lucas.html</small>
+                        </div>
+                    </div>
+                    <span class="status">Publicado</span>
+                </div>
+                <a href="lucas.html" class="btn">Acessar Página</a>
+            </div>
+
+            <div class="card" data-nome="luiz">
+                <div>
+                    <div class="card-header">
+                        <div class="avatar">L</div>
+                        <div class="card-title">
+                            <h3>Luiz</h3>
+                            <small>luiz.html</small>
+                        </div>
+                    </div>
+                    <span class="status">Publicado</span>
+                </div>
+                <a href="luiz.html" class="btn">Acessar Página</a>
+            </div>
+
+            <div class="card" data-nome="mclara maria clara">
+                <div>
+                    <div class="card-header">
+                        <div class="avatar">M</div>
+                        <div class="card-title">
+                            <h3>M. Clara</h3>
+                            <small>mclara.html</small>
+                        </div>
+                    </div>
+                    <span class="status">Publicado</span>
+                </div>
+                <a href="mclara.html" class="btn">Acessar Página</a>
+            </div>
+
+            <div class="card" data-nome="miguel">
+                <div>
+                    <div class="card-header">
+                        <div class="avatar">M</div>
+                        <div class="card-title">
+                            <h3>Miguel</h3>
+                            <small>miguel.html</small>
+                        </div>
+                    </div>
+                    <span class="status">Publicado</span>
+                </div>
+                <a href="miguel.html" class="btn">Acessar Página</a>
+            </div>
+
+            <div class="card" data-nome="natalia">
+                <div>
+                    <div class="card-header">
+                        <div class="avatar">N</div>
+                        <div class="card-title">
+                            <h3>Natalia</h3>
+                            <small>natalia.html</small>
+                        </div>
+                    </div>
+                    <span class="status">Publicado</span>
+                </div>
+                <a href="natalia.html" class="btn">Acessar Página</a>
+            </div>
+
+            <div class="card" data-nome="nicole">
+                <div>
+                    <div class="card-header">
+                        <div class="avatar">N</div>
+                        <div class="card-title">
+                            <h3>Nicole</h3>
+                            <small>nicole.html</small>
+                        </div>
+                    </div>
+                    <span class="status">Publicado</span>
+                </div>
+                <a href="nicole.html" class="btn">Acessar Página</a>
+            </div>
+
+            <div class="card" data-nome="pietro">
+                <div>
+                    <div class="card-header">
+                        <div class="avatar">P</div>
+                        <div class="card-title">
+                            <h3>Pietro</h3>
+                            <small>pietro.html</small>
+                        </div>
+                    </div>
+                    <span class="status">Publicado</span>
+                </div>
+                <a href="pietro.html" class="btn">Acessar Página</a>
+            </div>
+
+            <div class="card" data-nome="priscila">
+                <div>
+                    <div class="card-header">
+                        <div class="avatar">P</div>
+                        <div class="card-title">
+                            <h3>Priscila</h3>
+                            <small>priscila.html</small>
+                        </div>
+                    </div>
+                    <span class="status">Publicado</span>
+                </div>
+                <a href="priscila.html" class="btn">Acessar Página</a>
+            </div>
+
+            <div class="card" data-nome="rafael">
+                <div>
+                    <div class="card-header">
+                        <div class="avatar">R</div>
+                        <div class="card-title">
+                            <h3>Rafael</h3>
+                            <small>rafael.html</small>
+                        </div>
+                    </div>
+                    <span class="status">Publicado</span>
+                </div>
+                <a href="rafael.html" class="btn">Acessar Página</a>
+            </div>
+
+            <div class="card" data-nome="william">
+                <div>
+                    <div class="card-header">
+                        <div class="avatar">W</div>
+                        <div class="card-title">
+                            <h3>William</h3>
+                            <small>william.html</small>
+                        </div>
+                    </div>
+                    <span class="status">Publicado</span>
+                </div>
+                <a href="william.html" class="btn">Acessar Página</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function filtrarCards() {
+            const termo = document.getElementById('filtro').value.toLowerCase();
+            const cards = document.querySelectorAll('.card');
+            let visiveis = 0;
+
+            cards.forEach(card => {
+                const nome = card.getAttribute('data-nome');
+                if (nome.includes(termo)) {
+                    card.style.display = 'flex';
+                    visiveis++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            document.getElementById('contador').textContent = `Exibindo: ${visiveis} de ${cards.length} páginas`;
+        }
+    </script>
+
+</body>
+</html>
