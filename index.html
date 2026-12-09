@@ -28,6 +28,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            flex-shrink: 0;
         }
 
         .sidebar h2 {
@@ -52,13 +53,14 @@
             background: #0f172a;
             padding: 12px;
             border-radius: 8px;
+            line-height: 1.4;
         }
 
         /* Conteúdo Principal */
         .main-content {
             flex: 1;
             padding: 32px;
-            max-width: 1200px;
+            max-width: 1300px;
             margin: 0 auto;
         }
 
@@ -126,14 +128,14 @@
         /* Grade de Cards */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 24px;
         }
 
         .card {
             background: #ffffff;
             border-radius: 10px;
-            padding: 20px;
+            overflow: hidden;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
             border: 1px solid #e2e8f0;
             display: flex;
@@ -143,20 +145,86 @@
         }
 
         .card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Thumbnail do site via iframe escalonado */
+        .thumb-wrapper {
+            position: relative;
+            width: 100%;
+            height: 155px;
+            background-color: #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            overflow: hidden;
+            display: block;
+        }
+
+        .thumb-wrapper iframe {
+            width: 1280px;
+            height: 800px;
+            border: none;
+            transform: scale(0.24);
+            transform-origin: 0 0;
+            pointer-events: none;
+            background: #ffffff;
+        }
+
+        .thumb-overlay {
+            position: absolute;
+            inset: 0;
+            background: transparent;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .thumb-wrapper:hover .thumb-overlay {
+            background: rgba(15, 23, 42, 0.35);
+        }
+
+        .thumb-badge {
+            opacity: 0;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            transition: opacity 0.2s;
+        }
+
+        .thumb-wrapper:hover .thumb-badge {
+            opacity: 1;
+        }
+
+        /* Corpo do Card */
+        .card-body {
+            padding: 18px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
         }
 
         .card-header {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 12px;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .aluno-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .avatar {
-            width: 40px;
-            height: 40px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             background-color: #2563eb;
             color: #ffffff;
@@ -164,29 +232,27 @@
             align-items: center;
             justify-content: center;
             font-weight: bold;
-            font-size: 1.1rem;
+            font-size: 1rem;
+            flex-shrink: 0;
         }
 
         .card-title h3 {
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             color: #1e293b;
         }
 
         .card-title small {
             color: #64748b;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
         }
 
         .status {
-            display: inline-block;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 600;
             color: #15803d;
             background-color: #dcfce7;
             padding: 3px 8px;
             border-radius: 12px;
-            margin-bottom: 16px;
-            width: fit-content;
         }
 
         .btn {
@@ -232,7 +298,7 @@
             </nav>
         </div>
         <div class="sidebar-info">
-            Sistema básico de acesso rápido às páginas publicadas pelos alunos.
+            Visualização em tempo real das páginas HTML publicadas pelos alunos.
         </div>
     </aside>
 
@@ -240,7 +306,7 @@
         <div class="header">
             <div>
                 <h1>Gestão de Projetos Web</h1>
-                <span>Selecione um aluno abaixo para visualizar a página HTML</span>
+                <span>Passe o mouse na prévia ou clique no botão para abrir o site</span>
             </div>
         </div>
 
@@ -249,205 +315,282 @@
                 <input type="text" id="filtro" placeholder="Filtrar aluno por nome..." onkeyup="filtrarCards()">
             </div>
             <div class="stats" id="contador">
-                Total: 14 páginas
+                Total: 13 páginas
             </div>
         </div>
 
         <div class="grid" id="lista-alunos">
+            <!-- Emilly -->
             <div class="card" data-nome="emilly">
-                <div>
+                <a href="emilly.html" class="thumb-wrapper" title="Abrir emilly.html">
+                    <iframe src="emilly.html" loading="lazy" tabindex="-1"></iframe>
+                    <div class="thumb-overlay"><span class="thumb-badge">Visualizar site</span></div>
+                </a>
+                <div class="card-body">
                     <div class="card-header">
-                        <div class="avatar">E</div>
-                        <div class="card-title">
-                            <h3>Emilly</h3>
-                            <small>emilly.html</small>
+                        <div class="aluno-info">
+                            <div class="avatar">E</div>
+                            <div class="card-title">
+                                <h3>Emilly</h3>
+                                <small>emilly.html</small>
+                            </div>
                         </div>
+                        <span class="status">Online</span>
                     </div>
-                    <span class="status">Publicado</span>
+                    <a href="emilly.html" class="btn">Acessar Página</a>
                 </div>
-                <a href="emilly.html" class="btn">Acessar Página</a>
             </div>
 
-            <div class="card" data-nome="emily">
-                <div>
-                    <div class="card-header">
-                        <div class="avatar">E</div>
-                        <div class="card-title">
-                            <h3>Emily</h3>
-                            <small>emily.html</small>
-                        </div>
-                    </div>
-                    <span class="status">Publicado</span>
-                </div>
-                <a href="emily.html" class="btn">Acessar Página</a>
-            </div>
-
+            <!-- Gabriel -->
             <div class="card" data-nome="gabriel">
-                <div>
+                <a href="gabriel.html" class="thumb-wrapper" title="Abrir gabriel.html">
+                    <iframe src="gabriel.html" loading="lazy" tabindex="-1"></iframe>
+                    <div class="thumb-overlay"><span class="thumb-badge">Visualizar site</span></div>
+                </a>
+                <div class="card-body">
                     <div class="card-header">
-                        <div class="avatar">G</div>
-                        <div class="card-title">
-                            <h3>Gabriel</h3>
-                            <small>gabriel.html</small>
+                        <div class="aluno-info">
+                            <div class="avatar">G</div>
+                            <div class="card-title">
+                                <h3>Gabriel</h3>
+                                <small>gabriel.html</small>
+                            </div>
                         </div>
+                        <span class="status">Online</span>
                     </div>
-                    <span class="status">Publicado</span>
+                    <a href="gabriel.html" class="btn">Acessar Página</a>
                 </div>
-                <a href="gabriel.html" class="btn">Acessar Página</a>
             </div>
 
+            <!-- Laura -->
             <div class="card" data-nome="laura">
-                <div>
+                <a href="laura.html" class="thumb-wrapper" title="Abrir laura.html">
+                    <iframe src="laura.html" loading="lazy" tabindex="-1"></iframe>
+                    <div class="thumb-overlay"><span class="thumb-badge">Visualizar site</span></div>
+                </a>
+                <div class="card-body">
                     <div class="card-header">
-                        <div class="avatar">L</div>
-                        <div class="card-title">
-                            <h3>Laura</h3>
-                            <small>laura.html</small>
+                        <div class="aluno-info">
+                            <div class="avatar">L</div>
+                            <div class="card-title">
+                                <h3>Laura</h3>
+                                <small>laura.html</small>
+                            </div>
                         </div>
+                        <span class="status">Online</span>
                     </div>
-                    <span class="status">Publicado</span>
+                    <a href="laura.html" class="btn">Acessar Página</a>
                 </div>
-                <a href="laura.html" class="btn">Acessar Página</a>
             </div>
 
+            <!-- Lucas -->
             <div class="card" data-nome="lucas">
-                <div>
+                <a href="lucas.html" class="thumb-wrapper" title="Abrir lucas.html">
+                    <iframe src="lucas.html" loading="lazy" tabindex="-1"></iframe>
+                    <div class="thumb-overlay"><span class="thumb-badge">Visualizar site</span></div>
+                </a>
+                <div class="card-body">
                     <div class="card-header">
-                        <div class="avatar">L</div>
-                        <div class="card-title">
-                            <h3>Lucas</h3>
-                            <small>lucas.html</small>
+                        <div class="aluno-info">
+                            <div class="avatar">L</div>
+                            <div class="card-title">
+                                <h3>Lucas</h3>
+                                <small>lucas.html</small>
+                            </div>
                         </div>
+                        <span class="status">Online</span>
                     </div>
-                    <span class="status">Publicado</span>
+                    <a href="lucas.html" class="btn">Acessar Página</a>
                 </div>
-                <a href="lucas.html" class="btn">Acessar Página</a>
             </div>
 
+            <!-- Luiz -->
             <div class="card" data-nome="luiz">
-                <div>
+                <a href="luiz.html" class="thumb-wrapper" title="Abrir luiz.html">
+                    <iframe src="luiz.html" loading="lazy" tabindex="-1"></iframe>
+                    <div class="thumb-overlay"><span class="thumb-badge">Visualizar site</span></div>
+                </a>
+                <div class="card-body">
                     <div class="card-header">
-                        <div class="avatar">L</div>
-                        <div class="card-title">
-                            <h3>Luiz</h3>
-                            <small>luiz.html</small>
+                        <div class="aluno-info">
+                            <div class="avatar">L</div>
+                            <div class="card-title">
+                                <h3>Luiz</h3>
+                                <small>luiz.html</small>
+                            </div>
                         </div>
+                        <span class="status">Online</span>
                     </div>
-                    <span class="status">Publicado</span>
+                    <a href="luiz.html" class="btn">Acessar Página</a>
                 </div>
-                <a href="luiz.html" class="btn">Acessar Página</a>
             </div>
 
+            <!-- M. Clara -->
             <div class="card" data-nome="mclara maria clara">
-                <div>
+                <a href="mclara.html" class="thumb-wrapper" title="Abrir mclara.html">
+                    <iframe src="mclara.html" loading="lazy" tabindex="-1"></iframe>
+                    <div class="thumb-overlay"><span class="thumb-badge">Visualizar site</span></div>
+                </a>
+                <div class="card-body">
                     <div class="card-header">
-                        <div class="avatar">M</div>
-                        <div class="card-title">
-                            <h3>M. Clara</h3>
-                            <small>mclara.html</small>
+                        <div class="aluno-info">
+                            <div class="avatar">M</div>
+                            <div class="card-title">
+                                <h3>M. Clara</h3>
+                                <small>mclara.html</small>
+                            </div>
                         </div>
+                        <span class="status">Online</span>
                     </div>
-                    <span class="status">Publicado</span>
+                    <a href="mclara.html" class="btn">Acessar Página</a>
                 </div>
-                <a href="mclara.html" class="btn">Acessar Página</a>
             </div>
 
+            <!-- Miguel -->
             <div class="card" data-nome="miguel">
-                <div>
+                <a href="miguel.html" class="thumb-wrapper" title="Abrir miguel.html">
+                    <iframe src="miguel.html" loading="lazy" tabindex="-1"></iframe>
+                    <div class="thumb-overlay"><span class="thumb-badge">Visualizar site</span></div>
+                </a>
+                <div class="card-body">
                     <div class="card-header">
-                        <div class="avatar">M</div>
-                        <div class="card-title">
-                            <h3>Miguel</h3>
-                            <small>miguel.html</small>
+                        <div class="aluno-info">
+                            <div class="avatar">M</div>
+                            <div class="card-title">
+                                <h3>Miguel</h3>
+                                <small>miguel.html</small>
+                            </div>
                         </div>
+                        <span class="status">Online</span>
                     </div>
-                    <span class="status">Publicado</span>
+                    <a href="miguel.html" class="btn">Acessar Página</a>
                 </div>
-                <a href="miguel.html" class="btn">Acessar Página</a>
             </div>
 
+            <!-- Natalia -->
             <div class="card" data-nome="natalia">
-                <div>
+                <a href="natalia.html" class="thumb-wrapper" title="Abrir natalia.html">
+                    <iframe src="natalia.html" loading="lazy" tabindex="-1"></iframe>
+                    <div class="thumb-overlay"><span class="thumb-badge">Visualizar site</span></div>
+                </a>
+                <div class="card-body">
                     <div class="card-header">
-                        <div class="avatar">N</div>
-                        <div class="card-title">
-                            <h3>Natalia</h3>
-                            <small>natalia.html</small>
+                        <div class="aluno-info">
+                            <div class="avatar">N</div>
+                            <div class="card-title">
+                                <h3>Natalia</h3>
+                                <small>natalia.html</small>
+                            </div>
                         </div>
+                        <span class="status">Online</span>
                     </div>
-                    <span class="status">Publicado</span>
+                    <a href="natalia.html" class="btn">Acessar Página</a>
                 </div>
-                <a href="natalia.html" class="btn">Acessar Página</a>
             </div>
 
+            <!-- Nicole -->
             <div class="card" data-nome="nicole">
-                <div>
+                <a href="nicole.html" class="thumb-wrapper" title="Abrir nicole.html">
+                    <iframe src="nicole.html" loading="lazy" tabindex="-1"></iframe>
+                    <div class="thumb-overlay"><span class="thumb-badge">Visualizar site</span></div>
+                </a>
+                <div class="card-body">
                     <div class="card-header">
-                        <div class="avatar">N</div>
-                        <div class="card-title">
-                            <h3>Nicole</h3>
-                            <small>nicole.html</small>
+                        <div class="aluno-info">
+                            <div class="avatar">N</div>
+                            <div class="card-title">
+                                <h3>Nicole</h3>
+                                <small>nicole.html</small>
+                            </div>
                         </div>
+                        <span class="status">Online</span>
                     </div>
-                    <span class="status">Publicado</span>
+                    <a href="nicole.html" class="btn">Acessar Página</a>
                 </div>
-                <a href="nicole.html" class="btn">Acessar Página</a>
             </div>
 
+            <!-- Pietro -->
             <div class="card" data-nome="pietro">
-                <div>
+                <a href="pietro.html" class="thumb-wrapper" title="Abrir pietro.html">
+                    <iframe src="pietro.html" loading="lazy" tabindex="-1"></iframe>
+                    <div class="thumb-overlay"><span class="thumb-badge">Visualizar site</span></div>
+                </a>
+                <div class="card-body">
                     <div class="card-header">
-                        <div class="avatar">P</div>
-                        <div class="card-title">
-                            <h3>Pietro</h3>
-                            <small>pietro.html</small>
+                        <div class="aluno-info">
+                            <div class="avatar">P</div>
+                            <div class="card-title">
+                                <h3>Pietro</h3>
+                                <small>pietro.html</small>
+                            </div>
                         </div>
+                        <span class="status">Online</span>
                     </div>
-                    <span class="status">Publicado</span>
+                    <a href="pietro.html" class="btn">Acessar Página</a>
                 </div>
-                <a href="pietro.html" class="btn">Acessar Página</a>
             </div>
 
+            <!-- Priscila -->
             <div class="card" data-nome="priscila">
-                <div>
+                <a href="priscila.html" class="thumb-wrapper" title="Abrir priscila.html">
+                    <iframe src="priscila.html" loading="lazy" tabindex="-1"></iframe>
+                    <div class="thumb-overlay"><span class="thumb-badge">Visualizar site</span></div>
+                </a>
+                <div class="card-body">
                     <div class="card-header">
-                        <div class="avatar">P</div>
-                        <div class="card-title">
-                            <h3>Priscila</h3>
-                            <small>priscila.html</small>
+                        <div class="aluno-info">
+                            <div class="avatar">P</div>
+                            <div class="card-title">
+                                <h3>Priscila</h3>
+                                <small>priscila.html</small>
+                            </div>
                         </div>
+                        <span class="status">Online</span>
                     </div>
-                    <span class="status">Publicado</span>
+                    <a href="priscila.html" class="btn">Acessar Página</a>
                 </div>
-                <a href="priscila.html" class="btn">Acessar Página</a>
             </div>
 
+            <!-- Rafael -->
             <div class="card" data-nome="rafael">
-                <div>
+                <a href="rafael.html" class="thumb-wrapper" title="Abrir rafael.html">
+                    <iframe src="rafael.html" loading="lazy" tabindex="-1"></iframe>
+                    <div class="thumb-overlay"><span class="thumb-badge">Visualizar site</span></div>
+                </a>
+                <div class="card-body">
                     <div class="card-header">
-                        <div class="avatar">R</div>
-                        <div class="card-title">
-                            <h3>Rafael</h3>
-                            <small>rafael.html</small>
+                        <div class="aluno-info">
+                            <div class="avatar">R</div>
+                            <div class="card-title">
+                                <h3>Rafael</h3>
+                                <small>rafael.html</small>
+                            </div>
                         </div>
+                        <span class="status">Online</span>
                     </div>
-                    <span class="status">Publicado</span>
+                    <a href="rafael.html" class="btn">Acessar Página</a>
                 </div>
-                <a href="rafael.html" class="btn">Acessar Página</a>
             </div>
 
+            <!-- William -->
             <div class="card" data-nome="william">
-                <div>
+                <a href="william.html" class="thumb-wrapper" title="Abrir william.html">
+                    <iframe src="william.html" loading="lazy" tabindex="-1"></iframe>
+                    <div class="thumb-overlay"><span class="thumb-badge">Visualizar site</span></div>
+                </a>
+                <div class="card-body">
                     <div class="card-header">
-                        <div class="avatar">W</div>
-                        <div class="card-title">
-                            <h3>William</h3>
-                            <small>william.html</small>
+                        <div class="aluno-info">
+                            <div class="avatar">W</div>
+                            <div class="card-title">
+                                <h3>William</h3>
+                                <small>william.html</small>
+                            </div>
                         </div>
+                        <span class="status">Online</span>
                     </div>
-                    <span class="status">Publicado</span>
+                    <a href="william.html" class="btn">Acessar Página</a>
                 </div>
-                <a href="william.html" class="btn">Acessar Página</a>
             </div>
         </div>
     </main>
